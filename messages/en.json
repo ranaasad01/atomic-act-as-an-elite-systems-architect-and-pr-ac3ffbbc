@@ -1,0 +1,60 @@
+{
+  "nav": {
+    "missionControl": "Mission Control",
+    "automationSuite": "Automation Suite",
+    "pipelineGate": "Pipeline Gate",
+    "methodology": "Methodology"
+  },
+  "hero": {
+    "title": "Quality Engineering Command Center",
+    "subtitle": "SQA Engineer at DaticsAI",
+    "description": "Building quality at scale through automation, chaos engineering, and data-driven testing methodology.",
+    "cta": "Explore Command Center",
+    "ctaSecondary": "View Automation Suite"
+  },
+  "status": {
+    "systemHealth": "System Health",
+    "p99Latency": "P99 Latency",
+    "passed": "Passed",
+    "failed": "Failed",
+    "throughput": "Throughput",
+    "flakiness": "Flakiness Index"
+  },
+  "footer": {
+    "tagline": "Every test is a contract with production.",
+    "navigation": "Navigation",
+    "techStack": "Tech Stack",
+    "rights": "Quality Engineering Command Center"
+  },
+  "chaos": {
+    "title": "Chaos Engineering",
+    "trigger": "Trigger Chaos",
+    "reset": "Reset System",
+    "networkThrottle": "Network Throttle",
+    "cpuStarvation": "CPU Starvation",
+    "active": "CHAOS ACTIVE",
+    "inject": "Inject Fault"
+  },
+  "pipeline": {
+    "title": "Pipeline Gate",
+    "lint": "Lint",
+    "unit": "Unit Tests",
+    "mutation": "Mutation",
+    "apiIntegration": "API Integration",
+    "e2e": "E2E",
+    "security": "Security"
+  },
+  "automation": {
+    "title": "Automation Suite",
+    "playwright": "Playwright E2E",
+    "jmeter": "JMeter Performance",
+    "api": "API Testing",
+    "mobile": "Mobile Testing"
+  },
+  "methodology": {
+    "title": "Testing Methodology",
+    "propertyBased": "Property-Based Testing",
+    "mutation": "Mutation Testing",
+    "formula": "MS = K/D × 100"
+  }
+}

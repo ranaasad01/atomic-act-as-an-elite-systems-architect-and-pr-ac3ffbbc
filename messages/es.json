@@ -1,0 +1,60 @@
+{
+  "nav": {
+    "missionControl": "Centro de Control de Misión",
+    "automationSuite": "Suite de Automatización",
+    "pipelineGate": "Puerta de Pipeline",
+    "methodology": "Metodología"
+  },
+  "hero": {
+    "title": "Centro de Comando de Ingeniería de Calidad",
+    "subtitle": "Ingeniero SQA en DaticsAI",
+    "description": "Construyendo calidad a escala mediante automatización, ingeniería del caos y metodología de pruebas basada en datos.",
+    "cta": "Explorar Centro de Control",
+    "ctaSecondary": "Ver Suite de Automatización"
+  },
+  "status": {
+    "systemHealth": "Salud del Sistema",
+    "p99Latency": "Latencia P99",
+    "passed": "Aprobado",
+    "failed": "Fallido",
+    "throughput": "Rendimiento",
+    "flakiness": "Índice de Inestabilidad"
+  },
+  "footer": {
+    "tagline": "Cada prueba es un contrato con producción.",
+    "navigation": "Navegación",
+    "techStack": "Stack Tecnológico",
+    "rights": "Centro de Comando de Ingeniería de Calidad"
+  },
+  "chaos": {
+    "title": "Ingeniería del Caos",
+    "trigger": "Activar Caos",
+    "reset": "Reiniciar Sistema",
+    "networkThrottle": "Limitación de Red",
+    "cpuStarvation": "Inanición de CPU",
+    "active": "CAOS ACTIVO",
+    "inject": "Inyectar Fallo"
+  },
+  "pipeline": {
+    "title": "Puerta de Pipeline",
+    "lint": "Lint",
+    "unit": "Pruebas Unitarias",
+    "mutation": "Mutación",
+    "apiIntegration": "Integración API",
+    "e2e": "E2E",
+    "security": "Seguridad"
+  },
+  "automation": {
+    "title": "Suite de Automatización",
+    "playwright": "Playwright E2E",
+    "jmeter": "Rendimiento JMeter",
+    "api": "Pruebas API",
+    "mobile": "Pruebas Móviles"
+  },
+  "methodology": {
+    "title": "Metodología de Pruebas",
+    "propertyBased": "Pruebas Basadas en Propiedades",
+    "mutation": "Pruebas de Mutación",
+    "formula": "MS = K/D × 100"
+  }
+}
