@@ -55,50 +55,50 @@ interface MetricSnapshot {
 const INITIAL_GATES: PipelineGate[] = [
   {
     id: "lint",
-    name: "Lint & Static Analysis",
+    name: "Static Analysis & Code Review",
     shortName: "Lint",
     icon: <Eye className="w-4 h-4" />,
     status: "passed",
     duration: 12,
-    details: "ESLint + Pylint — 0 errors, 2 warnings suppressed",
+    details: "Code review and static analysis — 0 critical issues",
   },
   {
     id: "unit",
-    name: "Unit Test Suite",
-    shortName: "Unit",
+    name: "Functional Test Suite",
+    shortName: "Functional",
     icon: <CheckCircle className="w-4 h-4" />,
     status: "passed",
     duration: 38,
     coverage: 94,
-    tests: 1247,
-    passed: 1247,
+    tests: 247,
+    passed: 247,
     failed: 0,
-    details: "pytest + Jest — 1247/1247 passed, 94% branch coverage",
+    details: "Manual functional test cases — 247/247 passed",
   },
   {
     id: "mutation",
-    name: "Mutation Testing",
-    shortName: "Mutation",
+    name: "Regression Test Suite",
+    shortName: "Regression",
     icon: <Bug className="w-4 h-4" />,
     status: "passed",
     duration: 94,
-    coverage: 81,
-    tests: 3820,
-    passed: 3094,
-    failed: 726,
-    details: "Stryker — 81% mutation score, 726 survived (threshold: 75%)",
+    coverage: 91,
+    tests: 180,
+    passed: 164,
+    failed: 16,
+    details: "Regression coverage — 91% pass rate, 16 re-verified after fixes",
   },
   {
     id: "api",
-    name: "API Integration",
+    name: "API Integration (Postman)",
     shortName: "API",
     icon: <Wifi className="w-4 h-4" />,
     status: "running",
     duration: null,
-    tests: 312,
-    passed: 289,
+    tests: 89,
+    passed: 82,
     failed: 0,
-    details: "Postman/Newman — 289/312 complete, chaos injection active",
+    details: "Postman/Newman — 82/89 complete, validating Veridat endpoints",
   },
   {
     id: "e2e",
@@ -107,16 +107,16 @@ const INITIAL_GATES: PipelineGate[] = [
     icon: <Activity className="w-4 h-4" />,
     status: "pending",
     duration: null,
-    details: "Playwright — awaiting API gate completion",
+    details: "Playwright — critical flows: auth, upload, payment, chat",
   },
   {
     id: "security",
-    name: "Security Scan",
+    name: "Security & Auth Validation",
     shortName: "Security",
     icon: <Lock className="w-4 h-4" />,
     status: "pending",
     duration: null,
-    details: "OWASP ZAP + Trivy — queued",
+    details: "OTP, RBAC, session handling, KYC flow verification",
   },
 ];
 
@@ -124,16 +124,16 @@ const CHAOS_EVENTS: ChaosEvent[] = [
   {
     id: "c1",
     type: "latency",
-    label: "Network Latency Injection",
+    label: "Veridat API Timeout Simulation",
     severity: "medium",
-    target: "api-gateway",
+    target: "veridat-api-gateway",
     timestamp: "14:32:07",
     active: true,
   },
   {
     id: "c2",
     type: "fault",
-    label: "HTTP 503 Fault Injection",
+    label: "Auth Service Failure (OTP endpoint)",
     severity: "high",
     target: "auth-service",
     timestamp: "14:31:44",
@@ -142,191 +142,268 @@ const CHAOS_EVENTS: ChaosEvent[] = [
   {
     id: "c3",
     type: "cpu",
-    label: "CPU Spike Simulation",
+    label: "File Upload Error (Large Dataset)",
     severity: "critical",
-    target: "worker-pool",
+    target: "upload-service",
     timestamp: "14:30:12",
     active: false,
   },
   {
     id: "c4",
     type: "partition",
-    label: "Network Partition",
+    label: "Payment Gateway Error (Stripe)",
     severity: "critical",
-    target: "db-replica",
+    target: "stripe-integration",
     timestamp: "14:28:55",
     active: false,
   },
   {
     id: "c5",
     type: "memory",
-    label: "Memory Pressure",
+    label: "KYC Verification Timeout",
     severity: "medium",
-    target: "cache-layer",
+    target: "kyc-service",
     timestamp: "14:27:30",
     active: false,
   },
 ];
 
 const INITIAL_TERMINAL: TerminalLine[] = [
-  { id: 1, ts: "14:32:01", level: "info", msg: "Pipeline run #4821 initiated — branch: feature/chaos-resilience" },
-  { id: 2, ts: "14:32:03", level: "success", msg: "[LINT] ESLint completed — 0 errors across 847 files" },
-  { id: 3, ts: "14:32:05", level: "success", msg: "[UNIT] pytest collected 1247 items — all passed (38.2s)" },
-  { id: 4, ts: "14:32:08", level: "warn", msg: "[MUTATION] 726 mutants survived — reviewing boundary conditions" },
-  { id: 5, ts: "14:32:10", level: "info", msg: "[API] Newman runner started — 312 requests queued" },
-  { id: 6, ts: "14:32:12", level: "warn", msg: "[CHAOS] Latency injection active on api-gateway (+340ms p99)" },
-  { id: 7, ts: "14:32:14", level: "info", msg: "[API] GET /v2/users/profile → 200 OK (412ms) ✓" },
-  { id: 8, ts: "14:32:15", level: "info", msg: "[API] POST /v2/auth/token → 200 OK (189ms) ✓" },
-  { id: 9, ts: "14:32:16", level: "error", msg: "[API] GET /v2/reports/export → 503 Service Unavailable (chaos fault)" },
-  { id: 10, ts: "14:32:17", level: "info", msg: "[API] Retry #1 → GET /v2/reports/export → 200 OK (1204ms) ✓" },
-];
-
-const EXTRA_TERMINAL_LINES: TerminalLine[] = [
-  { id: 100, ts: "14:32:18", level: "debug", msg: "[API] Assertion: response.body.data.length > 0 — PASS" },
-  { id: 101, ts: "14:32:19", level: "info", msg: "[API] POST /v2/pipeline/trigger → 201 Created (88ms) ✓" },
-  { id: 102, ts: "14:32:20", level: "success", msg: "[API] Contract validation passed — OpenAPI 3.1 schema ✓" },
-  { id: 103, ts: "14:32:21", level: "warn", msg: "[CHAOS] p99 latency spike detected: 847ms (threshold: 500ms)" },
-  { id: 104, ts: "14:32:22", level: "info", msg: "[API] DELETE /v2/sessions/stale → 204 No Content (44ms) ✓" },
-  { id: 105, ts: "14:32:23", level: "error", msg: "[CHAOS] Fault injected: auth-service returning 503 (5% error rate)" },
-  { id: 106, ts: "14:32:24", level: "info", msg: "[API] Retry logic validated — exponential backoff confirmed ✓" },
-  { id: 107, ts: "14:32:25", level: "success", msg: "[API] 289/312 requests complete — 0 unexpected failures" },
-  { id: 108, ts: "14:32:26", level: "info", msg: "[CHAOS] Resetting fault injection — restoring nominal state" },
-  { id: 109, ts: "14:32:27", level: "debug", msg: "[METRICS] Throughput: 847 RPS | P99: 412ms | Error rate: 0.3%" },
+  { id: 1, ts: "14:28:01", level: "info", msg: "[PIPELINE] Initializing QA gate — Veridat Data Marketplace" },
+  { id: 2, ts: "14:28:03", level: "success", msg: "[LINT] Static analysis complete — 0 critical issues detected" },
+  { id: 3, ts: "14:28:05", level: "success", msg: "[FUNCTIONAL] 247/247 manual test cases passed — all modules verified" },
+  { id: 4, ts: "14:28:08", level: "success", msg: "[REGRESSION] 164/180 passed — 16 re-verified after developer fixes" },
+  { id: 5, ts: "14:28:10", level: "warn", msg: "[REGRESSION] 16 defects re-verified via ClickUp — all resolved" },
+  { id: 6, ts: "14:28:12", level: "info", msg: "[API] Postman/Newman collection runner started — Veridat endpoints" },
+  { id: 7, ts: "14:28:14", level: "success", msg: "[API] POST /api/auth/login → 200 OK (143ms) — token issued" },
+  { id: 8, ts: "14:28:16", level: "success", msg: "[API] POST /api/datasets/upload → 201 Created (312ms) — integrity verified" },
+  { id: 9, ts: "14:28:18", level: "success", msg: "[API] GET /api/datasets/:id/download → 200 OK (198ms) — checksum matched" },
+  { id: 10, ts: "14:28:20", level: "success", msg: "[API] POST /api/payments/stripe/checkout → 200 OK (421ms) — payment flow valid" },
+  { id: 11, ts: "14:28:22", level: "warn", msg: "[API] POST /api/kyc/verify → 504 Gateway Timeout — retrying (1/3)" },
+  { id: 12, ts: "14:28:24", level: "success", msg: "[API] POST /api/kyc/verify → 200 OK (retry 2) — KYC status updated" },
+  { id: 13, ts: "14:28:26", level: "info", msg: "[API] Validating RBAC — seller/buyer/admin role endpoints" },
+  { id: 14, ts: "14:28:28", level: "success", msg: "[API] GET /api/admin/users → 403 Forbidden (buyer token) — RBAC correct" },
+  { id: 15, ts: "14:28:30", level: "info", msg: "[E2E] Playwright suite queued — awaiting API gate completion" },
 ];
 
 const METRICS: MetricSnapshot[] = [
-  { label: "Pipeline Health", value: 87, unit: "%", trend: "up", delta: "+3%", color: "emerald" },
-  { label: "Test Coverage", value: 94, unit: "%", trend: "stable", delta: "0%", color: "cyan" },
-  { label: "Mutation Score", value: 81, unit: "%", trend: "up", delta: "+2%", color: "violet" },
-  { label: "P99 Latency", value: 412, unit: "ms", trend: "down", delta: "-88ms", color: "amber" },
-  { label: "Error Rate", value: 0.3, unit: "%", trend: "down", delta: "-0.1%", color: "emerald" },
-  { label: "Throughput", value: 847, unit: "RPS", trend: "up", delta: "+124", color: "cyan" },
+  { label: "System Health", value: 91, unit: "%", trend: "down", delta: "-3%", color: "emerald" },
+  { label: "API Pass Rate", value: 92, unit: "%", trend: "up", delta: "+4%", color: "cyan" },
+  { label: "P99 Latency", value: 387, unit: "ms", trend: "up", delta: "+245ms", color: "amber" },
+  { label: "Defects Tracked", value: 16, unit: "", trend: "down", delta: "resolved", color: "rose" },
 ];
 
-const CHAOS_SCENARIOS = [
-  { id: "s1", name: "Latency Storm", description: "Inject 200-800ms random latency across all service calls", severity: "medium", icon: <Clock className="w-4 h-4" /> },
-  { id: "s2", name: "Cascade Failure", description: "Simulate auth-service outage triggering downstream failures", severity: "critical", icon: <Flame className="w-4 h-4" /> },
-  { id: "s3", name: "CPU Saturation", description: "Pin worker threads to 95% CPU for 60 seconds", severity: "high", icon: <Cpu className="w-4 h-4" /> },
-  { id: "s4", name: "DB Split Brain", description: "Partition primary/replica network — test read consistency", severity: "critical", icon: <Database className="w-4 h-4" /> },
-  { id: "s5", name: "Memory Leak Sim", description: "Gradually exhaust heap — validate OOM recovery path", severity: "high", icon: <Activity className="w-4 h-4" /> },
-  { id: "s6", name: "DNS Blackhole", description: "Drop DNS resolution for external dependencies", severity: "medium", icon: <WifiOff className="w-4 h-4" /> },
+const LOG_POOL: Array<{ level: TerminalLine["level"]; msg: string }> = [
+  { level: "success", msg: "[API] POST /api/auth/otp/verify → 200 OK (89ms) — OTP validated" },
+  { level: "success", msg: "[API] GET /api/datasets/cloud-import/gdrive → 200 OK (534ms) — Google Drive import OK" },
+  { level: "success", msg: "[API] GET /api/datasets/cloud-import/onedrive → 200 OK (612ms) — OneDrive import OK" },
+  { level: "warn",    msg: "[API] POST /api/payments/stripe/webhook → 408 Timeout — chaos injection active" },
+  { level: "success", msg: "[API] POST /api/payments/stripe/webhook → 200 OK (retry) — webhook processed" },
+  { level: "info",    msg: "[CLICKUP] Bug #VD-142 verified — file upload boundary edge case resolved" },
+  { level: "info",    msg: "[CLICKUP] Bug #VD-158 verified — session expiry handling corrected" },
+  { level: "success", msg: "[API] GET /api/security/malware-scan/:id → 200 OK — no threats detected" },
+  { level: "success", msg: "[API] POST /api/datasets/encrypt → 200 OK (201ms) — encryption verified" },
+  { level: "success", msg: "[API] POST /api/datasets/decrypt → 200 OK (188ms) — decryption integrity OK" },
+  { level: "info",    msg: "[E2E] Playwright: page.goto('https://veridat-demo.daticsai.com/login')" },
+  { level: "success", msg: "[E2E] Playwright: ✓ expect(locator('[data-testid=\"otp-input\"]')).toBeVisible() → PASS" },
+  { level: "success", msg: "[E2E] Playwright: ✓ Auth flow — OTP verification complete (2.1s)" },
+  { level: "success", msg: "[E2E] Playwright: ✓ File upload — 500MB dataset uploaded successfully (18.4s)" },
+  { level: "success", msg: "[E2E] Playwright: ✓ Stripe checkout — payment confirmed, receipt email triggered" },
+  { level: "success", msg: "[E2E] Playwright: ✓ Buyer/Seller chat — message ordering verified (real-time)" },
+  { level: "warn",    msg: "[CHAOS] API timeout injected on /api/kyc/verify — testing resilience" },
+  { level: "error",   msg: "[CHAOS] Stripe gateway error simulated — payment retry logic triggered" },
+  { level: "success", msg: "[CHAOS] System recovered — retry mechanism validated successfully" },
+  { level: "info",    msg: "[RBAC] Verifying role-based access: admin panel restricted to admin tokens" },
+  { level: "success", msg: "[RBAC] ✓ Seller cannot access buyer-only endpoints — 403 confirmed" },
+  { level: "success", msg: "[RBAC] ✓ Admin panel access — admin token accepted, buyer token rejected" },
+  { level: "info",    msg: "[KYC] Validating onboarding flow — seller verification status update" },
+  { level: "success", msg: "[KYC] ✓ KYC approved → seller status updated → admin validation confirmed" },
+  { level: "info",    msg: "[EMAIL] Transactional email verified — branding and notification accuracy OK" },
 ];
 
-// ─── Variant helpers ──────────────────────────────────────────────────────────
+// ─── Helpers ─────────────────────────────────────────────────────────────────
 
-const slideUp: Variants = {
-  hidden: { opacity: 0, y: 24 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" } },
-};
+function getStatusColor(status: GateStatus): string {
+  switch (status) {
+    case "passed":  return "text-emerald-400";
+    case "running": return "text-amber-400";
+    case "failed":  return "text-red-400";
+    case "pending": return "text-zinc-500";
+    case "skipped": return "text-zinc-600";
+  }
+}
 
-const pulseRing: Variants = {
-  hidden: { scale: 1, opacity: 0.6 },
-  visible: {
-    scale: [1, 1.15, 1],
-    opacity: [0.6, 1, 0.6],
-    transition: { duration: 2, repeat: Infinity, ease: "easeInOut" },
-  },
-};
+function getStatusBg(status: GateStatus): string {
+  switch (status) {
+    case "passed":  return "bg-emerald-500/10 border-emerald-500/30";
+    case "running": return "bg-amber-500/10 border-amber-500/40";
+    case "failed":  return "bg-red-500/10 border-red-500/30";
+    case "pending": return "bg-zinc-800/40 border-zinc-700/30";
+    case "skipped": return "bg-zinc-900/40 border-zinc-800/30";
+  }
+}
+
+function getSeverityColor(sev: ChaosEvent["severity"]): string {
+  switch (sev) {
+    case "critical": return "text-red-400 bg-red-500/10 border-red-500/30";
+    case "high":     return "text-orange-400 bg-orange-500/10 border-orange-500/30";
+    case "medium":   return "text-amber-400 bg-amber-500/10 border-amber-500/30";
+    case "low":      return "text-cyan-400 bg-cyan-500/10 border-cyan-500/30";
+  }
+}
+
+function getLevelColor(level: TerminalLine["level"]): string {
+  switch (level) {
+    case "success": return "text-emerald-400";
+    case "warn":    return "text-amber-400";
+    case "error":   return "text-red-400";
+    case "info":    return "text-cyan-400";
+    case "debug":   return "text-zinc-500";
+  }
+}
+
+function getLevelPrefix(level: TerminalLine["level"]): string {
+  switch (level) {
+    case "success": return "✓";
+    case "warn":    return "⚠";
+    case "error":   return "✗";
+    case "info":    return "›";
+    case "debug":   return "·";
+  }
+}
+
+function padTwo(n: number): string {
+  return n.toString().padStart(2, "0");
+}
+
+function nowTs(): string {
+  const d = new Date();
+  return `${padTwo(d.getHours())}:${padTwo(d.getMinutes())}:${padTwo(d.getSeconds())}`;
+}
 
 // ─── Sub-components ───────────────────────────────────────────────────────────
 
-function StatusBadge({ status }: { status: GateStatus }) {
-  const map: Record<GateStatus, { label: string; cls: string; dot: string }> = {
-    passed: { label: "PASSED", cls: "text-emerald-400 bg-emerald-500/10 border-emerald-500/30", dot: "bg-emerald-400" },
-    failed: { label: "FAILED", cls: "text-red-400 bg-red-500/10 border-red-500/30", dot: "bg-red-400" },
-    running: { label: "RUNNING", cls: "text-amber-400 bg-amber-500/10 border-amber-500/30", dot: "bg-amber-400" },
-    pending: { label: "PENDING", cls: "text-zinc-500 bg-zinc-800/50 border-zinc-700/30", dot: "bg-zinc-600" },
-    skipped: { label: "SKIPPED", cls: "text-zinc-500 bg-zinc-800/50 border-zinc-700/30", dot: "bg-zinc-600" },
-  };
-  const { label, cls, dot } = map[status];
+function GateCard({ gate, index }: { gate: PipelineGate; index: number }) {
+  const isRunning = gate.status === "running";
+
   return (
-    <span className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-mono font-bold border ${cls}`}>
-      <span className={`w-1.5 h-1.5 rounded-full ${dot} ${status === "running" ? "animate-pulse" : ""}`} />
-      {label}
-    </span>
+    <motion.div
+      variants={scaleIn}
+      className={`relative rounded-xl border p-4 transition-all duration-300 ${
+        getStatusBg(gate.status)
+      } ${isRunning ? "shadow-[0_0_20px_rgba(245,158,11,0.15)]" : ""}`}
+    >
+      {/* Running pulse ring */}
+      {isRunning && (
+        <motion.div
+          className="absolute inset-0 rounded-xl border border-amber-400/40"
+          animate={{ opacity: [0.4, 1, 0.4] }}
+          transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
+        />
+      )}
+
+      {/* Header */}
+      <div className="flex items-start justify-between mb-3">
+        <div className="flex items-center gap-2">
+          <div className={`${getStatusColor(gate.status)}`}>{gate.icon}</div>
+          <div>
+            <div className="text-xs font-mono text-zinc-500 mb-0.5">GATE {String(index + 1).padStart(2, "0")}</div>
+            <div className="text-sm font-semibold text-zinc-100 leading-tight">{gate.name}</div>
+          </div>
+        </div>
+        <div className={`text-xs font-mono font-bold px-2 py-1 rounded border ${
+          gate.status === "passed"  ? "text-emerald-400 bg-emerald-500/10 border-emerald-500/30" :
+          gate.status === "running" ? "text-amber-400 bg-amber-500/10 border-amber-500/30" :
+          gate.status === "failed"  ? "text-red-400 bg-red-500/10 border-red-500/30" :
+          "text-zinc-500 bg-zinc-800/40 border-zinc-700/30"
+        }`}>
+          {gate.status.toUpperCase()}
+        </div>
+      </div>
+
+      {/* Stats row */}
+      <div className="flex items-center gap-4 mb-3 text-xs font-mono">
+        {gate.duration !== null && (
+          <span className="text-zinc-500">
+            <Clock className="w-3 h-3 inline mr-1" />{gate.duration}s
+          </span>
+        )}
+        {gate.tests !== undefined && (
+          <span className="text-zinc-400">{gate.passed ?? 0}/{gate.tests} tests</span>
+        )}
+        {gate.coverage !== undefined && (
+          <span className="text-cyan-400">{gate.coverage}% coverage</span>
+        )}
+        {gate.failed !== undefined && gate.failed > 0 && (
+          <span className="text-red-400">{gate.failed} failed</span>
+        )}
+      </div>
+
+      {/* Progress bar for running */}
+      {isRunning && gate.tests && gate.passed !== undefined && (
+        <div className="mb-3">
+          <div className="h-1 bg-zinc-800 rounded-full overflow-hidden">
+            <motion.div
+              className="h-full bg-amber-400 rounded-full"
+              initial={{ width: 0 }}
+              animate={{ width: `${(gate.passed / gate.tests) * 100}%` }}
+              transition={{ duration: 1.5, ease: "easeOut" }}
+            />
+          </div>
+        </div>
+      )}
+
+      {/* Details */}
+      <div className="text-[11px] font-mono text-zinc-500 leading-relaxed">{gate.details}</div>
+    </motion.div>
   );
 }
 
-function SeverityBadge({ severity }: { severity: string }) {
-  const map: Record<string, string> = {
-    low: "text-emerald-400 bg-emerald-500/10 border-emerald-500/30",
-    medium: "text-amber-400 bg-amber-500/10 border-amber-500/30",
-    high: "text-orange-400 bg-orange-500/10 border-orange-500/30",
-    critical: "text-red-400 bg-red-500/10 border-red-500/30",
-  };
-  return (
-    <span className={`px-2 py-0.5 rounded text-[10px] font-mono font-bold border uppercase ${map[severity] ?? ""}`}>
-      {severity}
-    </span>
-  );
-}
-
-function TerminalLevelTag({ level }: { level: TerminalLine["level"] }) {
-  const map: Record<TerminalLine["level"], string> = {
-    info: "text-cyan-400",
-    warn: "text-amber-400",
-    error: "text-red-400",
-    success: "text-emerald-400",
-    debug: "text-zinc-500",
-  };
-  return <span className={`font-mono text-[10px] font-bold uppercase w-12 shrink-0 ${map[level]}`}>[{level}]</span>;
-}
-
-function MiniSparkline({ color }: { color: string }) {
-  const points = [40, 55, 38, 70, 52, 80, 65, 90, 72, 85];
-  const max = Math.max(...points);
-  const min = Math.min(...points);
-  const range = max - min || 1;
-  const w = 80;
-  const h = 28;
-  const pts = points
-    .map((v, i) => `${(i / (points.length - 1)) * w},${h - ((v - min) / range) * h}`)
-    .join(" ");
+function MetricCard({ m }: { m: MetricSnapshot }) {
   const colorMap: Record<string, string> = {
-    emerald: "#10b981",
-    cyan: "#06b6d4",
-    violet: "#8b5cf6",
-    amber: "#f59e0b",
+    emerald: "text-emerald-400 border-emerald-500/20 bg-emerald-500/5",
+    cyan:    "text-cyan-400 border-cyan-500/20 bg-cyan-500/5",
+    amber:   "text-amber-400 border-amber-500/20 bg-amber-500/5",
+    rose:    "text-rose-400 border-rose-500/20 bg-rose-500/5",
   };
-  const stroke = colorMap[color] ?? "#10b981";
+  const cls = colorMap[m.color] ?? colorMap.emerald;
+
   return (
-    <svg width={w} height={h} viewBox={`0 0 ${w} ${h}`} className="overflow-visible">
-      <polyline points={pts} fill="none" stroke={stroke} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" opacity="0.8" />
-      <circle cx={(9 / 9) * w} cy={h - ((points[9] - min) / range) * h} r="2.5" fill={stroke} />
-    </svg>
+    <motion.div
+      variants={fadeInUp}
+      className={`rounded-xl border p-4 ${cls}`}
+    >
+      <div className="text-[10px] font-mono text-zinc-500 uppercase tracking-widest mb-1">{m.label}</div>
+      <div className="flex items-end gap-2">
+        <span className="text-2xl font-bold font-mono">{m.value}{m.unit}</span>
+        <span className={`text-xs font-mono mb-0.5 ${
+          m.trend === "up" && m.color === "amber" ? "text-red-400" :
+          m.trend === "up" ? "text-emerald-400" :
+          m.trend === "down" && m.color !== "rose" ? "text-emerald-400" :
+          "text-zinc-400"
+        }`}>{m.delta}</span>
+      </div>
+    </motion.div>
   );
 }
 
 // ─── Main Page ────────────────────────────────────────────────────────────────
 
-export default function PipelinePage() {
+export default function PipelineChaosPage() {
   const [gates, setGates] = useState<PipelineGate[]>(INITIAL_GATES);
   const [chaosEvents, setChaosEvents] = useState<ChaosEvent[]>(CHAOS_EVENTS);
   const [terminalLines, setTerminalLines] = useState<TerminalLine[]>(INITIAL_TERMINAL);
-  const [activeScenario, setActiveScenario] = useState<string | null>(null);
-  const [pipelineRunning, setPipelineRunning] = useState(true);
-  const [chaosMode, setChaosMode] = useState(true);
-  const [selectedGate, setSelectedGate] = useState<string | null>("api");
-  const [lineCounter, setLineCounter] = useState(200);
-  const terminalRef = useRef<HTMLDivElement>(null);
+  const [systemHealth, setSystemHealth] = useState(91);
+  const [p99Latency, setP99Latency] = useState(387);
+  const [packetLoss, setPacketLoss] = useState(0);
+  const [jitterMs, setJitterMs] = useState(0);
+  const [cpuStarvation, setCpuStarvation] = useState(0);
+  const [isChaosActive, setIsChaosActive] = useState(false);
+  const [isRunning, setIsRunning] = useState(true);
+  const [logCounter, setLogCounter] = useState(INITIAL_TERMINAL.length);
 
-  // Simulate terminal streaming
-  useEffect(() => {
-    if (!pipelineRunning) return;
-    const pool = [...EXTRA_TERMINAL_LINES];
-    let idx = 0;
-    const interval = setInterval(() => {
-      const base = pool[idx % pool.length];
-      const newLine: TerminalLine = {
-        ...base,
-        id: lineCounter + idx,
-        ts: "14:32:" + String(27 + idx).padStart(2, "0"),
-      };
-      setTerminalLines((prev) => [...prev.slice(-40), newLine]);
-      idx++;
-    }, 1400);
-    return () => clearInterval(interval);
-  }, [pipelineRunning, lineCounter]);
+  const terminalRef = useRef<HTMLDivElement>(null);
+  const logPoolRef = useRef(0);
 
   // Auto-scroll terminal
   useEffect(() => {
@@ -335,730 +412,499 @@ export default function PipelinePage() {
     }
   }, [terminalLines]);
 
+  // Stream terminal logs
+  useEffect(() => {
+    if (!isRunning) return;
+    const interval = setInterval(() => {
+      const entry = LOG_POOL[logPoolRef.current % LOG_POOL.length];
+      logPoolRef.current += 1;
+      setLogCounter((c) => {
+        const newId = c + 1;
+        setTerminalLines((prev) => [
+          ...prev.slice(-79),
+          { id: newId, ts: nowTs(), level: entry.level, msg: entry.msg },
+        ]);
+        return newId;
+      });
+    }, 1400);
+    return () => clearInterval(interval);
+  }, [isRunning]);
+
   // Simulate API gate progress
   useEffect(() => {
-    if (!pipelineRunning) return;
+    if (!isRunning) return;
     const interval = setInterval(() => {
       setGates((prev) =>
         prev.map((g) => {
-          if (g.id === "api" && g.status === "running") {
-            const newPassed = Math.min((g.passed ?? 289) + 3, g.tests ?? 312);
-            const done = newPassed >= (g.tests ?? 312);
+          if (g.id === "api" && g.status === "running" && g.tests && g.passed !== undefined) {
+            const newPassed = Math.min(g.tests, g.passed + 1);
+            const done = newPassed >= g.tests;
             return {
               ...g,
               passed: newPassed,
               status: done ? "passed" : "running",
-              duration: done ? 67 : null,
+              duration: done ? 118 : null,
+              details: done
+                ? "Postman/Newman — 89/89 complete, all Veridat endpoints validated"
+                : `Postman/Newman — ${newPassed}/89 complete, validating Veridat endpoints`,
             };
           }
-          return g;
-        })
-      );
-    }, 2000);
-    return () => clearInterval(interval);
-  }, [pipelineRunning]);
-
-  // Unlock E2E when API passes
-  useEffect(() => {
-    const apiGate = gates.find((g) => g.id === "api");
-    if (apiGate?.status === "passed") {
-      setGates((prev) =>
-        prev.map((g) => {
-          if (g.id === "e2e" && g.status === "pending") {
-            return { ...g, status: "running" };
+          if (g.id === "e2e") {
+            const apiGate = prev.find((x) => x.id === "api");
+            if (apiGate?.status === "passed" && g.status === "pending") {
+              return { ...g, status: "running", details: "Playwright — running: auth, upload, payment, chat flows" };
+            }
           }
           return g;
         })
       );
-    }
-  }, [gates]);
+    }, 1800);
+    return () => clearInterval(interval);
+  }, [isRunning]);
 
-  function triggerChaos(scenarioId: string) {
-    setActiveScenario(scenarioId);
-    const scenario = CHAOS_SCENARIOS.find((s) => s.id === scenarioId);
-    if (!scenario) return;
+  // Chaos effect on metrics
+  useEffect(() => {
+    const stress = (packetLoss / 100) * 30 + (jitterMs / 500) * 20 + (cpuStarvation / 100) * 40;
+    const healthDrop = Math.round(stress * 0.5);
+    const latencyAdd = Math.round(jitterMs * 0.8 + packetLoss * 2);
+    setSystemHealth(Math.max(10, 91 - healthDrop));
+    setP99Latency(387 + latencyAdd);
+  }, [packetLoss, jitterMs, cpuStarvation]);
+
+  function handleTriggerChaos() {
+    setIsChaosActive(true);
+    const scenarios = [
+      { type: "latency" as ChaosType, label: "Veridat API Timeout Simulation", severity: "medium" as const, target: "veridat-api-gateway" },
+      { type: "fault" as ChaosType, label: "Auth Service Failure (OTP endpoint)", severity: "high" as const, target: "auth-service" },
+      { type: "cpu" as ChaosType, label: "File Upload Error (Large Dataset)", severity: "critical" as const, target: "upload-service" },
+      { type: "partition" as ChaosType, label: "Payment Gateway Error (Stripe)", severity: "critical" as const, target: "stripe-integration" },
+      { type: "memory" as ChaosType, label: "KYC Verification Timeout", severity: "medium" as const, target: "kyc-service" },
+    ];
+    const pick = scenarios[Math.floor(Math.random() * scenarios.length)];
     const newEvent: ChaosEvent = {
-      id: `c${Date.now()}`,
-      type: "fault",
-      label: scenario.name,
-      severity: scenario.severity as ChaosEvent["severity"],
-      target: "system",
-      timestamp: "14:33:00",
+      id: `c-${Date.now()}`,
+      ...pick,
+      timestamp: nowTs(),
       active: true,
     };
     setChaosEvents((prev) => [newEvent, ...prev.slice(0, 7)]);
-    setTimeout(() => {
-      setActiveScenario(null);
-      setChaosEvents((prev) =>
-        prev.map((e) => (e.id === newEvent.id ? { ...e, active: false } : e))
-      );
-    }, 5000);
+    setSystemHealth((h) => Math.max(10, h - 8));
+    setP99Latency((l) => Math.min(9999, l + 320));
+    setLogCounter((c) => {
+      const newId = c + 1;
+      setTerminalLines((prev) => [
+        ...prev.slice(-79),
+        {
+          id: newId,
+          ts: nowTs(),
+          level: "error",
+          msg: `[CHAOS] ${pick.label} injected on ${pick.target} — severity: ${pick.severity.toUpperCase()}`,
+        },
+      ]);
+      return newId;
+    });
   }
 
-  function resetPipeline() {
+  function handleReset() {
+    setIsChaosActive(false);
     setGates(INITIAL_GATES);
+    setSystemHealth(91);
+    setP99Latency(387);
+    setPacketLoss(0);
+    setJitterMs(0);
+    setCpuStarvation(0);
     setTerminalLines(INITIAL_TERMINAL);
-    setPipelineRunning(true);
-    setLineCounter((c) => c + 100);
+    setLogCounter(INITIAL_TERMINAL.length);
+    logPoolRef.current = 0;
   }
 
-  const passedGates = gates.filter((g) => g.status === "passed").length;
-  const totalGates = gates.length;
-  const overallProgress = Math.round((passedGates / totalGates) * 100);
+  const healthColor = systemHealth >= 80 ? "text-emerald-400" : systemHealth >= 50 ? "text-amber-400" : "text-red-400";
+  const healthBg    = systemHealth >= 80 ? "bg-emerald-500" : systemHealth >= 50 ? "bg-amber-500" : "bg-red-500";
+
+  const liveMetrics: MetricSnapshot[] = [
+    { label: "System Health", value: systemHealth, unit: "%", trend: systemHealth < 91 ? "down" : "stable", delta: systemHealth < 91 ? `-${91 - systemHealth}%` : "nominal", color: systemHealth >= 80 ? "emerald" : "amber" },
+    { label: "API Pass Rate", value: 92, unit: "%", trend: "up", delta: "+4%", color: "cyan" },
+    { label: "P99 Latency", value: p99Latency, unit: "ms", trend: "up", delta: `+${p99Latency - 387}ms`, color: "amber" },
+    { label: "Defects Tracked", value: 16, unit: "", trend: "down", delta: "resolved", color: "rose" },
+  ];
 
   return (
-    <main className="min-h-screen bg-[#09090b] text-zinc-100 pt-20 pb-32 relative overflow-hidden">
-      {/* Grid overlay */}
-      <div
-        className="pointer-events-none fixed inset-0 opacity-[0.03]"
-        style={{
-          backgroundImage:
-            "linear-gradient(rgba(16,185,129,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(16,185,129,0.5) 1px, transparent 1px)",
-          backgroundSize: "40px 40px",
-        }}
-      />
-
-      {/* Ambient glow */}
-      <div className="pointer-events-none fixed top-0 left-1/2 -translate-x-1/2 w-[900px] h-[400px] bg-emerald-500/5 blur-[120px] rounded-full" />
-      <div className="pointer-events-none fixed bottom-0 right-0 w-[600px] h-[400px] bg-red-500/4 blur-[100px] rounded-full" />
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-
-        {/* ── Page Header ── */}
-        <motion.div
-          initial="hidden"
-          animate="visible"
-          variants={staggerContainer}
-          className="mb-10"
-        >
-          <motion.div variants={fadeInUp} className="flex items-center gap-2 mb-3">
-            <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-red-500/10 border border-red-500/30 text-red-400 uppercase tracking-widest">
-              Chaos Active
-            </span>
-            <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 uppercase tracking-widest">
-              Run #4821
-            </span>
-            <span className="text-[10px] font-mono text-zinc-600">branch: feature/chaos-resilience</span>
-          </motion.div>
-
-          <motion.h1
-            variants={fadeInUp}
-            className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white mb-3"
-          >
-            Chaos Engineering
-            <span className="text-emerald-400"> & Pipeline Gate</span>
-          </motion.h1>
-
-          <motion.p variants={fadeInUp} className="text-zinc-400 text-base leading-relaxed max-w-2xl">
-            Real-time DevOps gate timeline with live fault injection, mutation testing, and
-            automated resilience validation across every quality checkpoint.
-          </motion.p>
-        </motion.div>
-
-        {/* ── Metric Strip ── */}
-        <motion.div
-          initial="hidden"
-          animate="visible"
-          variants={staggerContainer}
-          className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 mb-8"
-        >
-          {METRICS.map((m) => {
-            const colorMap: Record<string, { text: string; border: string; bg: string }> = {
-              emerald: { text: "text-emerald-400", border: "border-emerald-500/20", bg: "bg-emerald-500/5" },
-              cyan: { text: "text-cyan-400", border: "border-cyan-500/20", bg: "bg-cyan-500/5" },
-              violet: { text: "text-violet-400", border: "border-violet-500/20", bg: "bg-violet-500/5" },
-              amber: { text: "text-amber-400", border: "border-amber-500/20", bg: "bg-amber-500/5" },
-            };
-            const c = colorMap[m.color] ?? colorMap.emerald;
-            return (
-              <motion.div
-                key={m.label}
-                variants={scaleIn}
-                whileHover={{ scale: 1.03, y: -2 }}
-                className={`rounded-xl border ${c.border} ${c.bg} p-3 backdrop-blur-sm`}
-              >
-                <div className="text-[10px] font-mono text-zinc-500 uppercase tracking-wider mb-1">{m.label}</div>
-                <div className={`text-xl font-bold font-mono ${c.text}`}>
-                  {m.value.toLocaleString("en-US")}<span className="text-xs text-zinc-500 ml-0.5">{m.unit}</span>
-                </div>
-                <div className="flex items-center gap-1 mt-1">
-                  {m.trend === "up" ? (
-                    <TrendingUp className="w-3 h-3 text-emerald-400" />
-                  ) : m.trend === "down" ? (
-                    <TrendingDown className="w-3 h-3 text-red-400" />
-                  ) : (
-                    <Circle className="w-3 h-3 text-zinc-600" />
-                  )}
-                  <span className="text-[10px] font-mono text-zinc-500">{m.delta}</span>
-                </div>
-              </motion.div>
-            );
-          })}
-        </motion.div>
-
-        {/* ── Pipeline Gate Timeline ── */}
-        <motion.section
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-60px" }}
-          variants={staggerContainer}
-          className="mb-8"
-        >
-          <motion.div variants={fadeInUp} className="flex items-center justify-between mb-4">
+    <div className="min-h-screen bg-[#09090b] text-zinc-100">
+      {/* Page header */}
+      <div className="border-b border-zinc-800/60 bg-[#09090b]/80 backdrop-blur-sm sticky top-16 z-30">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+          <div className="flex items-center justify-between flex-wrap gap-4">
             <div>
-              <h2 className="text-lg font-bold text-white font-mono">DevOps Gate Timeline</h2>
-              <p className="text-xs text-zinc-500 font-mono mt-0.5">
-                {passedGates}/{totalGates} gates passed — {overallProgress}% complete
+              <div className="flex items-center gap-2 mb-1">
+                <div className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
+                <span className="text-[10px] font-mono text-zinc-500 tracking-widest uppercase">
+                  DaticsAI · SQA Engineer · Rao Muhammad Ali
+                </span>
+              </div>
+              <h1 className="text-xl sm:text-2xl font-bold text-zinc-100">
+                Pipeline Gate —{" "}
+                <span className="text-emerald-400">Veridat Data Marketplace QA</span>
+              </h1>
+              <p className="text-sm text-zinc-500 mt-0.5 font-mono">
+                End-to-end QA pipeline · Postman · Playwright · ClickUp bug tracking
               </p>
             </div>
-            <div className="flex items-center gap-2">
-              <motion.button
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                onClick={resetPipeline}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-zinc-800 border border-zinc-700 text-zinc-400 hover:text-white hover:border-zinc-600 text-xs font-mono transition-all duration-200"
-              >
-                <RotateCcw className="w-3 h-3" />
-                Reset
-              </motion.button>
-              <motion.button
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                onClick={() => setPipelineRunning((v) => !v)}
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-mono transition-all duration-200 ${
-                  pipelineRunning
-                    ? "bg-red-500/10 border-red-500/30 text-red-400 hover:bg-red-500/20"
-                    : "bg-emerald-500/10 border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/20"
-                }`}
-              >
-                {pipelineRunning ? <Square className="w-3 h-3" /> : <Play className="w-3 h-3" />}
-                {pipelineRunning ? "Pause" : "Resume"}
-              </motion.button>
-            </div>
-          </motion.div>
 
-          {/* Progress bar */}
-          <motion.div variants={fadeInUp} className="mb-6">
-            <div className="h-1.5 bg-zinc-800 rounded-full overflow-hidden">
-              <motion.div
-                className="h-full bg-gradient-to-r from-emerald-500 to-cyan-500 rounded-full"
-                initial={{ width: 0 }}
-                animate={{ width: `${overallProgress}%` }}
-                transition={{ duration: 1, ease: "easeOut" }}
-              />
-            </div>
-          </motion.div>
-
-          {/* Gate cards — horizontal scroll on mobile */}
-          <div className="overflow-x-auto pb-2">
-            <div className="flex items-stretch gap-0 min-w-max lg:min-w-0 lg:grid lg:grid-cols-6">
-              {gates.map((gate, idx) => {
-                const isSelected = selectedGate === gate.id;
-                const statusColors: Record<GateStatus, { border: string; bg: string; icon: string; glow: string }> = {
-                  passed: { border: "border-emerald-500/40", bg: "bg-emerald-500/5", icon: "text-emerald-400", glow: "shadow-[0_0_16px_rgba(16,185,129,0.15)]" },
-                  failed: { border: "border-red-500/40", bg: "bg-red-500/5", icon: "text-red-400", glow: "shadow-[0_0_16px_rgba(239,68,68,0.15)]" },
-                  running: { border: "border-amber-500/40", bg: "bg-amber-500/5", icon: "text-amber-400", glow: "shadow-[0_0_16px_rgba(245,158,11,0.2)]" },
-                  pending: { border: "border-zinc-700/40", bg: "bg-zinc-900/50", icon: "text-zinc-600", glow: "" },
-                  skipped: { border: "border-zinc-700/40", bg: "bg-zinc-900/50", icon: "text-zinc-600", glow: "" },
-                };
-                const sc = statusColors[gate.status];
-                return (
-                  <div key={gate.id} className="flex items-center">
-                    <motion.button
-                      variants={slideUp}
-                      whileHover={{ scale: 1.02, y: -2 }}
-                      onClick={() => setSelectedGate(isSelected ? null : gate.id)}
-                      className={`relative flex flex-col items-center p-4 rounded-xl border transition-all duration-300 cursor-pointer w-36 lg:w-auto lg:flex-1 ${sc.border} ${sc.bg} ${sc.glow} ${
-                        isSelected ? "ring-1 ring-emerald-500/40" : ""
-                      }`}
-                    >
-                      {gate.status === "running" && (
-                        <motion.div
-                          className="absolute inset-0 rounded-xl border border-amber-500/30"
-                          animate={{ opacity: [0.3, 0.8, 0.3] }}
-                          transition={{ duration: 1.5, repeat: Infinity }}
-                        />
-                      )}
-                      <div className={`mb-2 ${sc.icon}`}>{gate.icon}</div>
-                      <div className="text-[11px] font-mono font-bold text-white text-center mb-1">{gate.shortName}</div>
-                      <StatusBadge status={gate.status} />
-                      {gate.duration !== null && (
-                        <div className="text-[10px] font-mono text-zinc-600 mt-1">{gate.duration}s</div>
-                      )}
-                      {gate.status === "running" && (
-                        <div className="text-[10px] font-mono text-amber-400 mt-1 animate-pulse">
-                          {gate.passed ?? 0}/{gate.tests ?? 0}
-                        </div>
-                      )}
-                    </motion.button>
-                    {idx < gates.length - 1 && (
-                      <ChevronRight className="w-4 h-4 text-zinc-700 mx-1 shrink-0" />
-                    )}
-                  </div>
-                );
-              })}
+            {/* Live health badge */}
+            <div className="flex items-center gap-3">
+              <div className={`flex items-center gap-2 px-3 py-1.5 rounded-lg border ${
+                isChaosActive
+                  ? "border-red-500/40 bg-red-500/10"
+                  : "border-emerald-500/30 bg-emerald-500/10"
+              }`}>
+                <div className={`w-2 h-2 rounded-full ${
+                  isChaosActive ? "bg-red-400 animate-pulse" : "bg-emerald-400"
+                }`} />
+                <span className={`text-xs font-mono font-bold ${
+                  isChaosActive ? "text-red-400" : "text-emerald-400"
+                }`}>
+                  {isChaosActive ? "CHAOS ACTIVE" : "PIPELINE LIVE"}
+                </span>
+              </div>
+              <div className={`text-sm font-mono font-bold ${healthColor}`}>
+                {systemHealth}% health
+              </div>
             </div>
           </div>
+        </div>
+      </div>
 
-          {/* Gate detail panel */}
-          <AnimatePresence>
-            {selectedGate && (() => {
-              const gate = gates.find((g) => g.id === selectedGate);
-              if (!gate) return null;
-              return (
-                <motion.div
-                  key={selectedGate}
-                  initial={{ opacity: 0, height: 0 }}
-                  animate={{ opacity: 1, height: "auto" }}
-                  exit={{ opacity: 0, height: 0 }}
-                  transition={{ duration: 0.3, ease: "easeOut" }}
-                  className="mt-4 overflow-hidden"
-                >
-                  <div className="rounded-xl border border-zinc-800 bg-zinc-900/60 p-5 backdrop-blur-sm">
-                    <div className="flex items-start justify-between mb-3">
-                      <div>
-                        <h3 className="text-sm font-bold text-white font-mono">{gate.name}</h3>
-                        <p className="text-xs text-zinc-500 font-mono mt-0.5">{gate.details}</p>
-                      </div>
-                      <StatusBadge status={gate.status} />
-                    </div>
-                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                      {gate.tests !== undefined && (
-                        <div className="bg-zinc-800/50 rounded-lg p-3">
-                          <div className="text-[10px] font-mono text-zinc-500 mb-1">Total Tests</div>
-                          <div className="text-lg font-bold font-mono text-white">{(gate.tests ?? 0).toLocaleString("en-US")}</div>
-                        </div>
-                      )}
-                      {gate.passed !== undefined && (
-                        <div className="bg-emerald-500/5 border border-emerald-500/20 rounded-lg p-3">
-                          <div className="text-[10px] font-mono text-zinc-500 mb-1">Passed</div>
-                          <div className="text-lg font-bold font-mono text-emerald-400">{(gate.passed ?? 0).toLocaleString("en-US")}</div>
-                        </div>
-                      )}
-                      {gate.failed !== undefined && (
-                        <div className={`rounded-lg p-3 ${(gate.failed ?? 0) > 0 ? "bg-red-500/5 border border-red-500/20" : "bg-zinc-800/50"}`}>
-                          <div className="text-[10px] font-mono text-zinc-500 mb-1">Failed</div>
-                          <div className={`text-lg font-bold font-mono ${(gate.failed ?? 0) > 0 ? "text-red-400" : "text-zinc-400"}`}>
-                            {(gate.failed ?? 0).toLocaleString("en-US")}
-                          </div>
-                        </div>
-                      )}
-                      {gate.coverage !== undefined && (
-                        <div className="bg-violet-500/5 border border-violet-500/20 rounded-lg p-3">
-                          <div className="text-[10px] font-mono text-zinc-500 mb-1">Coverage</div>
-                          <div className="text-lg font-bold font-mono text-violet-400">{gate.coverage}%</div>
-                        </div>
-                      )}
-                      {gate.duration !== null && gate.duration !== undefined && (
-                        <div className="bg-zinc-800/50 rounded-lg p-3">
-                          <div className="text-[10px] font-mono text-zinc-500 mb-1">Duration</div>
-                          <div className="text-lg font-bold font-mono text-cyan-400">{gate.duration}s</div>
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                </motion.div>
-              );
-            })()}
-          </AnimatePresence>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+
+        {/* Metrics row */}
+        <motion.div
+          initial="hidden"
+          animate="visible"
+          variants={staggerContainer}
+          className="grid grid-cols-2 lg:grid-cols-4 gap-4"
+        >
+          {liveMetrics.map((m) => (
+            <MetricCard key={m.label} m={m} />
+          ))}
+        </motion.div>
+
+        {/* Pipeline Gates */}
+        <motion.section
+          initial="hidden"
+          animate="visible"
+          variants={staggerContainer}
+        >
+          <div className="flex items-center gap-3 mb-5">
+            <GitBranch className="w-5 h-5 text-emerald-400" />
+            <h2 className="text-lg font-bold text-zinc-100">QA Pipeline Gates</h2>
+            <div className="flex-1 h-px bg-zinc-800" />
+            <span className="text-xs font-mono text-zinc-500">
+              {gates.filter((g) => g.status === "passed").length}/{gates.length} gates passed
+            </span>
+          </div>
+
+          {/* Horizontal connector */}
+          <div className="hidden lg:flex items-center mb-4 px-2">
+            {gates.map((gate, i) => (
+              <div key={gate.id} className="flex items-center flex-1">
+                <div className={`w-3 h-3 rounded-full border-2 flex-shrink-0 ${
+                  gate.status === "passed"  ? "bg-emerald-400 border-emerald-400" :
+                  gate.status === "running" ? "bg-amber-400 border-amber-400 animate-pulse" :
+                  gate.status === "failed"  ? "bg-red-400 border-red-400" :
+                  "bg-zinc-700 border-zinc-600"
+                }`} />
+                {i < gates.length - 1 && (
+                  <div className={`flex-1 h-0.5 mx-1 ${
+                    gate.status === "passed" ? "bg-emerald-500/40" :
+                    gate.status === "running" ? "bg-amber-500/40" :
+                    "bg-zinc-800"
+                  }`} />
+                )}
+              </div>
+            ))}
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {gates.map((gate, i) => (
+              <GateCard key={gate.id} gate={gate} index={i} />
+            ))}
+          </div>
         </motion.section>
 
-        {/* ── Two-column: Chaos Controls + Terminal ── */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+        {/* Chaos Controls + Events */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
 
           {/* Chaos Control Panel */}
-          <motion.section
+          <motion.div
             initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-60px" }}
-            variants={staggerContainer}
+            animate="visible"
+            variants={fadeInUp}
+            className="rounded-2xl border border-zinc-800/60 bg-zinc-900/40 p-6"
           >
-            <motion.div variants={fadeInUp} className="flex items-center justify-between mb-4">
+            <div className="flex items-center gap-3 mb-6">
+              <Flame className="w-5 h-5 text-red-400" />
+              <h2 className="text-base font-bold text-zinc-100">Chaos Control Panel</h2>
+              {isChaosActive && (
+                <span className="ml-auto text-[10px] font-mono font-bold text-red-400 bg-red-500/10 border border-red-500/30 px-2 py-0.5 rounded animate-pulse">
+                  CHAOS ACTIVE
+                </span>
+              )}
+            </div>
+
+            <div className="space-y-5">
+              {/* Packet Loss */}
               <div>
-                <h2 className="text-base font-bold text-white font-mono flex items-center gap-2">
-                  <Flame className="w-4 h-4 text-red-400" />
-                  Chaos Control Panel
-                </h2>
-                <p className="text-xs text-zinc-500 font-mono mt-0.5">Inject faults to validate system resilience</p>
+                <div className="flex justify-between items-center mb-2">
+                  <div className="flex items-center gap-2">
+                    <WifiOff className="w-4 h-4 text-amber-400" />
+                    <span className="text-sm font-mono text-zinc-300">Packet Loss</span>
+                  </div>
+                  <span className="text-sm font-mono text-amber-400 font-bold">{packetLoss}%</span>
+                </div>
+                <input
+                  type="range"
+                  min={0}
+                  max={100}
+                  value={packetLoss}
+                  onChange={(e) => setPacketLoss(Number(e.target.value))}
+                  className="w-full h-1.5 rounded-full appearance-none bg-zinc-800 accent-amber-400 cursor-pointer"
+                />
+                <div className="flex justify-between text-[10px] font-mono text-zinc-600 mt-1">
+                  <span>0%</span><span>50%</span><span>100%</span>
+                </div>
               </div>
-              <div className="flex items-center gap-2">
-                <span className="text-[10px] font-mono text-zinc-500">CHAOS MODE</span>
-                <button
-                  onClick={() => setChaosMode((v) => !v)}
-                  className={`relative w-10 h-5 rounded-full transition-all duration-300 ${
-                    chaosMode ? "bg-red-500/80" : "bg-zinc-700"
-                  }`}
-                >
-                  <span
-                    className={`absolute top-0.5 w-4 h-4 rounded-full bg-white shadow transition-all duration-300 ${
-                      chaosMode ? "left-5" : "left-0.5"
-                    }`}
-                  />
-                </button>
-              </div>
-            </motion.div>
 
-            <div className="space-y-2">
-              {CHAOS_SCENARIOS.map((scenario) => {
-                const isActive = activeScenario === scenario.id;
-                const severityColors: Record<string, string> = {
-                  low: "border-emerald-500/20 hover:border-emerald-500/40",
-                  medium: "border-amber-500/20 hover:border-amber-500/40",
-                  high: "border-orange-500/20 hover:border-orange-500/40",
-                  critical: "border-red-500/20 hover:border-red-500/40",
-                };
-                return (
+              {/* Jitter */}
+              <div>
+                <div className="flex justify-between items-center mb-2">
+                  <div className="flex items-center gap-2">
+                    <Activity className="w-4 h-4 text-cyan-400" />
+                    <span className="text-sm font-mono text-zinc-300">Network Jitter</span>
+                  </div>
+                  <span className="text-sm font-mono text-cyan-400 font-bold">{jitterMs}ms</span>
+                </div>
+                <input
+                  type="range"
+                  min={0}
+                  max={500}
+                  value={jitterMs}
+                  onChange={(e) => setJitterMs(Number(e.target.value))}
+                  className="w-full h-1.5 rounded-full appearance-none bg-zinc-800 accent-cyan-400 cursor-pointer"
+                />
+                <div className="flex justify-between text-[10px] font-mono text-zinc-600 mt-1">
+                  <span>0ms</span><span>250ms</span><span>500ms</span>
+                </div>
+              </div>
+
+              {/* CPU Starvation */}
+              <div>
+                <div className="flex justify-between items-center mb-2">
+                  <div className="flex items-center gap-2">
+                    <Cpu className="w-4 h-4 text-red-400" />
+                    <span className="text-sm font-mono text-zinc-300">CPU Starvation</span>
+                  </div>
+                  <span className="text-sm font-mono text-red-400 font-bold">{cpuStarvation}%</span>
+                </div>
+                <input
+                  type="range"
+                  min={0}
+                  max={100}
+                  value={cpuStarvation}
+                  onChange={(e) => setCpuStarvation(Number(e.target.value))}
+                  className="w-full h-1.5 rounded-full appearance-none bg-zinc-800 accent-red-400 cursor-pointer"
+                />
+                <div className="flex justify-between text-[10px] font-mono text-zinc-600 mt-1">
+                  <span>0%</span><span>50%</span><span>100%</span>
+                </div>
+              </div>
+
+              {/* Health bar */}
+              <div className="pt-2">
+                <div className="flex justify-between items-center mb-2">
+                  <span className="text-xs font-mono text-zinc-500">System Health</span>
+                  <span className={`text-xs font-mono font-bold ${healthColor}`}>{systemHealth}%</span>
+                </div>
+                <div className="h-2 bg-zinc-800 rounded-full overflow-hidden">
                   <motion.div
-                    key={scenario.id}
-                    variants={slideUp}
-                    whileHover={{ x: 2 }}
-                    className={`flex items-center justify-between p-3 rounded-xl border bg-zinc-900/60 backdrop-blur-sm transition-all duration-200 ${
-                      severityColors[scenario.severity] ?? "border-zinc-700/40"
-                    } ${isActive ? "ring-1 ring-red-500/40 bg-red-500/5" : ""}`}
-                  >
-                    <div className="flex items-start gap-3 flex-1 min-w-0">
-                      <div className="text-zinc-500 mt-0.5 shrink-0">{scenario.icon}</div>
-                      <div className="min-w-0">
-                        <div className="flex items-center gap-2 mb-0.5">
-                          <span className="text-xs font-mono font-bold text-white">{scenario.name}</span>
-                          <SeverityBadge severity={scenario.severity} />
-                        </div>
-                        <p className="text-[11px] text-zinc-500 font-mono leading-relaxed truncate">{scenario.description}</p>
-                      </div>
-                    </div>
-                    <motion.button
-                      whileHover={{ scale: 1.05 }}
-                      whileTap={{ scale: 0.95 }}
-                      onClick={() => chaosMode && triggerChaos(scenario.id)}
-                      disabled={!chaosMode || isActive}
-                      className={`ml-3 shrink-0 px-3 py-1.5 rounded-lg text-[10px] font-mono font-bold border transition-all duration-200 ${
-                        isActive
-                          ? "bg-red-500/20 border-red-500/40 text-red-400 animate-pulse"
-                          : chaosMode
-                          ? "bg-zinc-800 border-zinc-700 text-zinc-400 hover:bg-red-500/10 hover:border-red-500/30 hover:text-red-400"
-                          : "bg-zinc-900 border-zinc-800 text-zinc-700 cursor-not-allowed"
-                      }`}
-                    >
-                      {isActive ? "ACTIVE" : "INJECT"}
-                    </motion.button>
-                  </motion.div>
-                );
-              })}
-            </div>
-          </motion.section>
-
-          {/* Live Terminal */}
-          <motion.section
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-60px" }}
-            variants={fadeIn}
-          >
-            <div className="flex items-center justify-between mb-4">
-              <h2 className="text-base font-bold text-white font-mono flex items-center gap-2">
-                <Terminal className="w-4 h-4 text-emerald-400" />
-                Pipeline Log Stream
-              </h2>
-              <div className="flex items-center gap-1.5">
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                <span className="text-[10px] font-mono text-zinc-500">LIVE</span>
-              </div>
-            </div>
-
-            <div className="rounded-xl border border-zinc-800 bg-[#0a0a0c] overflow-hidden shadow-[0_4px_32px_rgba(0,0,0,0.4)]">
-              {/* Terminal header */}
-              <div className="flex items-center gap-2 px-4 py-2.5 border-b border-zinc-800 bg-zinc-900/80">
-                <span className="w-2.5 h-2.5 rounded-full bg-red-500/70" />
-                <span className="w-2.5 h-2.5 rounded-full bg-amber-500/70" />
-                <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/70" />
-                <span className="text-[10px] font-mono text-zinc-600 ml-2">pipeline-run-4821.log</span>
-              </div>
-
-              {/* Terminal body */}
-              <div
-                ref={terminalRef}
-                className="h-80 overflow-y-auto p-4 space-y-1 font-mono text-[11px] scrollbar-thin scrollbar-track-transparent scrollbar-thumb-zinc-800"
-              >
-                <AnimatePresence initial={false}>
-                  {terminalLines.map((line) => (
-                    <motion.div
-                      key={line.id}
-                      initial={{ opacity: 0, x: -8 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ duration: 0.2 }}
-                      className="flex items-start gap-2 leading-relaxed"
-                    >
-                      <span className="text-zinc-700 shrink-0">{line.ts}</span>
-                      <TerminalLevelTag level={line.level} />
-                      <span
-                        className={
-                          line.level === "error"
-                            ? "text-red-300"
-                            : line.level === "warn"
-                            ? "text-amber-300"
-                            : line.level === "success"
-                            ? "text-emerald-300"
-                            : line.level === "debug"
-                            ? "text-zinc-600"
-                            : "text-zinc-300"
-                        }
-                      >
-                        {line.msg}
-                      </span>
-                    </motion.div>
-                  ))}
-                </AnimatePresence>
-                <div className="flex items-center gap-1 mt-2">
-                  <span className="text-emerald-400">$</span>
-                  <motion.span
-                    animate={{ opacity: [1, 0, 1] }}
-                    transition={{ duration: 1, repeat: Infinity }}
-                    className="w-2 h-3.5 bg-emerald-400 inline-block"
+                    className={`h-full rounded-full ${healthBg}`}
+                    animate={{ width: `${systemHealth}%` }}
+                    transition={{ type: "spring", stiffness: 100, damping: 15 }}
                   />
                 </div>
               </div>
-            </div>
-          </motion.section>
-        </div>
 
-        {/* ── Chaos Event Log + Sparklines ── */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+              {/* Action buttons */}
+              <div className="flex gap-3 pt-2">
+                <button
+                  onClick={handleTriggerChaos}
+                  className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-red-500/10 border border-red-500/30 text-red-400 text-sm font-mono font-semibold hover:bg-red-500/20 hover:border-red-500/50 transition-all duration-200"
+                >
+                  <Zap className="w-4 h-4" />
+                  Inject Chaos
+                </button>
+                <button
+                  onClick={handleReset}
+                  className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-zinc-800/60 border border-zinc-700/40 text-zinc-400 text-sm font-mono font-semibold hover:bg-zinc-700/60 hover:text-zinc-200 transition-all duration-200"
+                >
+                  <RotateCcw className="w-4 h-4" />
+                  Reset
+                </button>
+              </div>
+            </div>
+          </motion.div>
 
           {/* Chaos Event Log */}
-          <motion.section
+          <motion.div
             initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-60px" }}
-            variants={staggerContainer}
-            className="lg:col-span-2"
+            animate="visible"
+            variants={fadeInUp}
+            className="rounded-2xl border border-zinc-800/60 bg-zinc-900/40 p-6"
           >
-            <motion.h2 variants={fadeInUp} className="text-base font-bold text-white font-mono flex items-center gap-2 mb-4">
-              <AlertTriangle className="w-4 h-4 text-amber-400" />
-              Chaos Event Log
-            </motion.h2>
-
-            <div className="rounded-xl border border-zinc-800 bg-zinc-900/40 overflow-hidden">
-              <div className="grid grid-cols-5 px-4 py-2 border-b border-zinc-800 text-[10px] font-mono text-zinc-600 uppercase tracking-wider">
-                <span>Event</span>
-                <span>Target</span>
-                <span>Severity</span>
-                <span>Time</span>
-                <span>Status</span>
-              </div>
-              <div className="divide-y divide-zinc-800/60">
-                {chaosEvents.map((event) => (
-                  <motion.div
-                    key={event.id}
-                    variants={slideUp}
-                    className={`grid grid-cols-5 px-4 py-3 items-center text-xs font-mono transition-all duration-300 ${
-                      event.active ? "bg-red-500/5" : ""
-                    }`}
-                  >
-                    <span className="text-zinc-300 truncate pr-2">{event.label}</span>
-                    <span className="text-zinc-500 truncate pr-2">{event.target}</span>
-                    <span><SeverityBadge severity={event.severity} /></span>
-                    <span className="text-zinc-600">{event.timestamp}</span>
-                    <span>
-                      {event.active ? (
-                        <span className="flex items-center gap-1 text-red-400">
-                          <span className="w-1.5 h-1.5 rounded-full bg-red-400 animate-pulse" />
-                          ACTIVE
-                        </span>
-                      ) : (
-                        <span className="text-zinc-600">RESOLVED</span>
-                      )}
-                    </span>
-                  </motion.div>
-                ))}
-              </div>
+            <div className="flex items-center gap-3 mb-5">
+              <AlertTriangle className="w-5 h-5 text-amber-400" />
+              <h2 className="text-base font-bold text-zinc-100">Veridat Chaos Scenarios</h2>
+              <span className="ml-auto text-[10px] font-mono text-zinc-600">
+                {chaosEvents.filter((e) => e.active).length} active
+              </span>
             </div>
-          </motion.section>
-
-          {/* Metric Sparklines */}
-          <motion.section
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-60px" }}
-            variants={staggerContainer}
-          >
-            <motion.h2 variants={fadeInUp} className="text-base font-bold text-white font-mono flex items-center gap-2 mb-4">
-              <Activity className="w-4 h-4 text-cyan-400" />
-              Live Telemetry
-            </motion.h2>
 
             <div className="space-y-3">
-              {METRICS.slice(0, 4).map((m) => {
-                const colorMap: Record<string, { text: string; border: string }> = {
-                  emerald: { text: "text-emerald-400", border: "border-emerald-500/20" },
-                  cyan: { text: "text-cyan-400", border: "border-cyan-500/20" },
-                  violet: { text: "text-violet-400", border: "border-violet-500/20" },
-                  amber: { text: "text-amber-400", border: "border-amber-500/20" },
-                };
-                const c = colorMap[m.color] ?? colorMap.emerald;
-                return (
+              <AnimatePresence mode="popLayout">
+                {chaosEvents.map((ev) => (
                   <motion.div
-                    key={m.label}
-                    variants={scaleIn}
-                    className={`flex items-center justify-between p-3 rounded-xl border ${c.border} bg-zinc-900/60 backdrop-blur-sm`}
+                    key={ev.id}
+                    initial={{ opacity: 0, x: -16 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    exit={{ opacity: 0, x: 16 }}
+                    transition={{ duration: 0.3 }}
+                    className={`rounded-lg border p-3 ${
+                      ev.active
+                        ? "border-red-500/30 bg-red-500/5"
+                        : "border-zinc-800/40 bg-zinc-900/20"
+                    }`}
                   >
-                    <div>
-                      <div className="text-[10px] font-mono text-zinc-500 mb-1">{m.label}</div>
-                      <div className={`text-base font-bold font-mono ${c.text}`}>
-                        {m.value.toLocaleString("en-US")}{m.unit}
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="flex-1 min-w-0">
+                        <div className="flex items-center gap-2 mb-1">
+                          <span className={`text-[10px] font-mono font-bold px-1.5 py-0.5 rounded border ${
+                            getSeverityColor(ev.severity)
+                          }`}>
+                            {ev.severity.toUpperCase()}
+                          </span>
+                          {ev.active && (
+                            <span className="text-[10px] font-mono text-red-400 animate-pulse">● ACTIVE</span>
+                          )}
+                        </div>
+                        <div className="text-sm font-mono text-zinc-200 truncate">{ev.label}</div>
+                        <div className="text-[11px] font-mono text-zinc-500 mt-0.5">
+                          target: {ev.target} · {ev.timestamp}
+                        </div>
                       </div>
                     </div>
-                    <MiniSparkline color={m.color} />
                   </motion.div>
-                );
-              })}
+                ))}
+              </AnimatePresence>
             </div>
-          </motion.section>
+          </motion.div>
         </div>
 
-        {/* ── Resilience Scorecard ── */}
-        <motion.section
+        {/* Terminal */}
+        <motion.div
           initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-60px" }}
-          variants={staggerContainer}
-          className="mb-8"
+          animate="visible"
+          variants={fadeInUp}
+          className="rounded-2xl border border-zinc-800/60 bg-[#030303] overflow-hidden"
         >
-          <motion.h2 variants={fadeInUp} className="text-base font-bold text-white font-mono flex items-center gap-2 mb-6">
-            <Shield className="w-4 h-4 text-violet-400" />
-            Resilience Scorecard
-          </motion.h2>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {[
-              {
-                label: "Fault Tolerance",
-                score: 92,
-                description: "System recovered from 23/25 injected faults without data loss",
-                color: "emerald",
-                icon: <Shield className="w-5 h-5" />,
-              },
-              {
-                label: "Recovery Time",
-                score: 78,
-                description: "Mean time to recovery: 4.2s — target is sub-3s for critical paths",
-                color: "amber",
-                icon: <Clock className="w-5 h-5" />,
-              },
-              {
-                label: "Blast Radius",
-                score: 85,
-                description: "Failure isolation effective — 94% of faults contained to origin service",
-                color: "cyan",
-                icon: <Zap className="w-5 h-5" />,
-              },
-              {
-                label: "Observability",
-                score: 96,
-                description: "All chaos events captured in distributed traces with full context",
-                color: "violet",
-                icon: <Eye className="w-5 h-5" />,
-              },
-            ].map((item) => {
-              const colorMap: Record<string, { text: string; border: string; bg: string; bar: string }> = {
-                emerald: { text: "text-emerald-400", border: "border-emerald-500/20", bg: "bg-emerald-500/5", bar: "bg-emerald-500" },
-                amber: { text: "text-amber-400", border: "border-amber-500/20", bg: "bg-amber-500/5", bar: "bg-amber-500" },
-                cyan: { text: "text-cyan-400", border: "border-cyan-500/20", bg: "bg-cyan-500/5", bar: "bg-cyan-500" },
-                violet: { text: "text-violet-400", border: "border-violet-500/20", bg: "bg-violet-500/5", bar: "bg-violet-500" },
-              };
-              const c = colorMap[item.color] ?? colorMap.emerald;
-              return (
-                <motion.div
-                  key={item.label}
-                  variants={scaleIn}
-                  whileHover={{ scale: 1.02, y: -3 }}
-                  className={`rounded-xl border ${c.border} ${c.bg} p-5 backdrop-blur-sm`}
-                >
-                  <div className={`mb-3 ${c.text}`}>{item.icon}</div>
-                  <div className="flex items-end justify-between mb-2">
-                    <span className="text-xs font-mono font-bold text-white">{item.label}</span>
-                    <span className={`text-2xl font-bold font-mono ${c.text}`}>{item.score}</span>
-                  </div>
-                  <div className="h-1.5 bg-zinc-800 rounded-full overflow-hidden mb-3">
-                    <motion.div
-                      className={`h-full rounded-full ${c.bar}`}
-                      initial={{ width: 0 }}
-                      whileInView={{ width: `${item.score}%` }}
-                      viewport={{ once: true }}
-                      transition={{ duration: 1, ease: "easeOut", delay: 0.2 }}
-                    />
-                  </div>
-                  <p className="text-[11px] text-zinc-500 font-mono leading-relaxed">{item.description}</p>
-                </motion.div>
-              );
-            })}
-          </div>
-        </motion.section>
-
-        {/* ── Quality Gates Summary ── */}
-        <motion.section
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-60px" }}
-          variants={staggerContainer}
-        >
-          <motion.h2 variants={fadeInUp} className="text-base font-bold text-white font-mono flex items-center gap-2 mb-6">
-            <GitBranch className="w-4 h-4 text-emerald-400" />
-            Quality Gate Thresholds
-          </motion.h2>
-
-          <div className="rounded-xl border border-zinc-800 bg-zinc-900/40 overflow-hidden">
-            <div className="grid grid-cols-4 px-6 py-3 border-b border-zinc-800 text-[10px] font-mono text-zinc-600 uppercase tracking-wider">
-              <span>Gate</span>
-              <span>Threshold</span>
-              <span>Actual</span>
-              <span>Result</span>
+          {/* Terminal header */}
+          <div className="flex items-center gap-3 px-4 py-3 border-b border-zinc-800/60 bg-zinc-900/60">
+            <div className="flex gap-1.5">
+              <div className="w-3 h-3 rounded-full bg-red-500/70" />
+              <div className="w-3 h-3 rounded-full bg-amber-500/70" />
+              <div className="w-3 h-3 rounded-full bg-emerald-500/70" />
             </div>
-            <div className="divide-y divide-zinc-800/60">
-              {[
-                { gate: "Unit Test Pass Rate", threshold: ">= 99%", actual: "100%", pass: true },
-                { gate: "Branch Coverage", threshold: ">= 90%", actual: "94%", pass: true },
-                { gate: "Mutation Score", threshold: ">= 75%", actual: "81%", pass: true },
-                { gate: "API Contract Compliance", threshold: "100%", actual: "100%", pass: true },
-                { gate: "P99 Latency (chaos)", threshold: "< 1000ms", actual: "847ms", pass: true },
-                { gate: "Error Rate (chaos)", threshold: "< 1%", actual: "0.3%", pass: true },
-                { gate: "Security Vulnerabilities (critical)", threshold: "0", actual: "Pending", pass: null },
-                { gate: "E2E Smoke Suite", threshold: ">= 95%", actual: "Pending", pass: null },
-              ].map((row) => (
+            <Terminal className="w-4 h-4 text-zinc-500" />
+            <span className="text-xs font-mono text-zinc-500">
+              veridat-qa-pipeline · postman/newman · playwright · clickup-tracker
+            </span>
+            <div className="ml-auto flex items-center gap-2">
+              <button
+                onClick={() => setIsRunning((r) => !r)}
+                className="flex items-center gap-1.5 px-2.5 py-1 rounded bg-zinc-800 border border-zinc-700/40 text-zinc-400 text-[11px] font-mono hover:text-zinc-200 transition-colors"
+              >
+                {isRunning ? <Square className="w-3 h-3" /> : <Play className="w-3 h-3" />}
+                {isRunning ? "Pause" : "Resume"}
+              </button>
+              <button
+                onClick={() => setTerminalLines([])}
+                className="flex items-center gap-1.5 px-2.5 py-1 rounded bg-zinc-800 border border-zinc-700/40 text-zinc-400 text-[11px] font-mono hover:text-zinc-200 transition-colors"
+              >
+                <RotateCcw className="w-3 h-3" />
+                Clear
+              </button>
+            </div>
+          </div>
+
+          {/* Terminal body */}
+          <div
+            ref={terminalRef}
+            className="h-80 overflow-y-auto p-4 space-y-1 font-mono text-xs"
+            style={{ fontFamily: "'JetBrains Mono', 'Fira Code', monospace" }}
+          >
+            <AnimatePresence initial={false}>
+              {terminalLines.map((line) => (
                 <motion.div
-                  key={row.gate}
-                  variants={slideUp}
-                  className="grid grid-cols-4 px-6 py-3.5 items-center text-xs font-mono hover:bg-zinc-800/30 transition-colors duration-150"
+                  key={line.id}
+                  initial={{ opacity: 0, y: 4 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.2 }}
+                  className="flex items-start gap-3 leading-relaxed"
                 >
-                  <span className="text-zinc-300">{row.gate}</span>
-                  <span className="text-zinc-500">{row.threshold}</span>
-                  <span className={row.pass === true ? "text-emerald-400" : row.pass === false ? "text-red-400" : "text-zinc-600"}>
-                    {row.actual}
+                  <span className="text-zinc-700 flex-shrink-0 select-none">{line.ts}</span>
+                  <span className={`flex-shrink-0 select-none ${getLevelColor(line.level)}`}>
+                    {getLevelPrefix(line.level)}
                   </span>
-                  <span>
-                    {row.pass === true ? (
-                      <span className="flex items-center gap-1.5 text-emerald-400">
-                        <CheckCircle className="w-3.5 h-3.5" />
-                        PASS
-                      </span>
-                    ) : row.pass === false ? (
-                      <span className="flex items-center gap-1.5 text-red-400">
-                        <XCircle className="w-3.5 h-3.5" />
-                        FAIL
-                      </span>
-                    ) : (
-                      <span className="flex items-center gap-1.5 text-zinc-600">
-                        <AlertCircle className="w-3.5 h-3.5" />
-                        PENDING
-                      </span>
-                    )}
-                  </span>
+                  <span className={getLevelColor(line.level)}>{line.msg}</span>
                 </motion.div>
               ))}
+            </AnimatePresence>
+            {/* Cursor */}
+            <div className="flex items-center gap-2 mt-2">
+              <span className="text-zinc-700">$</span>
+              <motion.span
+                className="w-2 h-4 bg-emerald-400 inline-block"
+                animate={{ opacity: [1, 0, 1] }}
+                transition={{ duration: 1, repeat: Infinity }}
+              />
             </div>
           </div>
-        </motion.section>
+        </motion.div>
+
+        {/* Footer note */}
+        <motion.div
+          initial="hidden"
+          animate="visible"
+          variants={fadeInUp}
+          className="rounded-xl border border-zinc-800/40 bg-zinc-900/20 p-5"
+        >
+          <div className="flex items-start gap-3">
+            <Shield className="w-5 h-5 text-emerald-400 flex-shrink-0 mt-0.5" />
+            <div>
+              <div className="text-sm font-semibold text-zinc-200 mb-1">
+                Veridat Data Marketplace — QA Coverage Summary
+              </div>
+              <p className="text-sm text-zinc-500 leading-relaxed">
+                End-to-end QA executed by <span className="text-emerald-400 font-mono">Rao Muhammad Ali</span> at{" "}
+                <span className="text-cyan-400 font-mono">DaticsAI</span>. Coverage spans Web, Desktop (macOS/Linux/Windows),
+                and Admin Panel modules. Validated Stripe payments, KYC onboarding, RBAC, OTP authentication,
+                real-time buyer/seller chat, cloud imports (Google Drive, OneDrive), malware scanning,
+                encryption/decryption, and transactional email workflows. All defects tracked and verified in{" "}
+                <span className="text-amber-400 font-mono">ClickUp</span> with clear reproduction steps and fix validation.
+              </p>
+            </div>
+          </div>
+        </motion.div>
 
       </div>
-    </main>
+    </div>
   );
 }

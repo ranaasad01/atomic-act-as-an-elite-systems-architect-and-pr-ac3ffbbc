@@ -7,8 +7,8 @@
   },
   "hero": {
     "title": "Quality Engineering Command Center",
-    "subtitle": "SQA Engineer at DaticsAI",
-    "description": "Building quality at scale through automation, chaos engineering, and data-driven testing methodology.",
+    "subtitle": "Software Quality Assurance Engineer at DaticsAI",
+    "description": "Experienced in functional, regression, usability, compatibility, and exploratory testing. Using Postman and JMeter to validate performance and quality across web, mobile, and desktop platforms.",
     "cta": "Explore Command Center",
     "ctaSecondary": "View Automation Suite"
   },
@@ -48,8 +48,8 @@
     "title": "Automation Suite",
     "playwright": "Playwright E2E",
     "jmeter": "JMeter Performance",
-    "api": "API Testing",
-    "mobile": "Mobile Testing"
+    "api": "Postman API Testing",
+    "mobile": "Mobile & Desktop Testing"
   },
   "methodology": {
     "title": "Testing Methodology",

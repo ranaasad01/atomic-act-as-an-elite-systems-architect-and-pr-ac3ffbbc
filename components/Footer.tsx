@@ -13,8 +13,18 @@ export default function Footer() {
   const quickLinks = navLinks.filter((l) => l.type === "route");
 
   const techStack = [
-    "Playwright", "Cypress", "JMeter", "k6", "Postman",
-    "Python", "TypeScript", "Docker", "GitHub Actions", "Jenkins",
+    "Playwright",
+    "Postman",
+    "JMeter",
+    "Manual Testing",
+    "API Testing",
+    "Regression Testing",
+    "Exploratory Testing",
+    "Git",
+    "JavaScript",
+    "MySQL",
+    "MongoDB",
+    "Agile/Scrum",
   ];
 
   return (
@@ -46,8 +56,9 @@ export default function Footer() {
               </div>
             </div>
             <p className="text-sm text-zinc-400 leading-relaxed max-w-sm mb-6">
-              Building quality at scale through automation, chaos engineering, and
-              data-driven testing methodology. Every test is a contract with production.
+              Software Quality Assurance Engineer at DaticsAI, Lahore. Experienced in functional,
+              regression, usability, compatibility, and exploratory testing across web, mobile, and
+              desktop platforms. Every test is a contract with production.
             </p>
 
             {/* Social links */}
@@ -86,33 +97,26 @@ export default function Footer() {
               Navigation
             </div>
             <ul className="space-y-2">
-              {quickLinks.map((link) => {
-                const isActive =
-                  link.href === "/"
-                    ? pathname === "/"
-                    : pathname.startsWith(link.href);
-
-                return (
-                  <li key={link.href}>
-                    <Link
-                      href={link.href}
-                      className={`flex items-center gap-2 text-sm font-mono transition-all duration-200 ${
-                        isActive
-                          ? "text-emerald-400"
-                          : "text-zinc-500 hover:text-emerald-300"
-                      }`}
-                    >
-                      <span className="text-emerald-600 text-xs">›</span>
-                      {link.label}
-                      {link.badge && (
-                        <span className="px-1 py-0.5 text-[8px] font-mono bg-amber-500/15 text-amber-500 border border-amber-500/25 rounded">
-                          {link.badge}
-                        </span>
-                      )}
-                    </Link>
-                  </li>
-                );
-              })}
+              {quickLinks.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className={`text-sm font-mono transition-colors duration-200 flex items-center gap-2 group ${
+                      pathname === link.href
+                        ? "text-emerald-400"
+                        : "text-zinc-500 hover:text-zinc-200"
+                    }`}
+                  >
+                    <span className="w-1 h-1 rounded-full bg-zinc-700 group-hover:bg-emerald-500 transition-colors duration-200" />
+                    {link.label}
+                    {link.badge && (
+                      <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
+                        {link.badge}
+                      </span>
+                    )}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </motion.div>
 
@@ -121,11 +125,11 @@ export default function Footer() {
             <div className="text-[10px] font-mono text-zinc-600 tracking-widest uppercase mb-4">
               Tech Stack
             </div>
-            <div className="flex flex-wrap gap-1.5">
+            <div className="flex flex-wrap gap-2">
               {techStack.map((tech) => (
                 <span
                   key={tech}
-                  className="px-2 py-0.5 text-[10px] font-mono text-zinc-500 bg-zinc-900/80 border border-zinc-800/60 rounded hover:text-emerald-400 hover:border-emerald-500/30 transition-all duration-200 cursor-default"
+                  className="text-[10px] font-mono px-2 py-1 rounded bg-zinc-900 border border-zinc-800 text-zinc-500 hover:text-emerald-400 hover:border-emerald-500/30 transition-all duration-200 cursor-default"
                 >
                   {tech}
                 </span>
@@ -137,27 +141,17 @@ export default function Footer() {
         {/* Bottom bar */}
         <motion.div
           variants={fadeInUp}
-          className="mt-12 pt-6 border-t border-zinc-800/40 flex flex-col sm:flex-row items-center justify-between gap-4"
+          className="mt-12 pt-8 border-t border-zinc-800/60 flex flex-col sm:flex-row items-center justify-between gap-4"
         >
-          <div className="flex items-center gap-4 text-[10px] font-mono text-zinc-600">
-            <div className="flex items-center gap-1.5">
-              <Terminal className="w-3 h-3" />
-              <span>{CANDIDATE_NAME}</span>
-            </div>
-            <span>·</span>
-            <div className="flex items-center gap-1.5">
-              <Shield className="w-3 h-3 text-emerald-700" />
-              <span>SQA Engineer</span>
-            </div>
-            <span>·</span>
-            <div className="flex items-center gap-1.5">
-              <Activity className="w-3 h-3 text-cyan-700" />
-              <span>DaticsAI</span>
-            </div>
+          <div className="text-[11px] font-mono text-zinc-600">
+            © {new Date().getFullYear()} {CANDIDATE_NAME} · {APP_NAME}
           </div>
-
-          <div className="text-[10px] font-mono text-zinc-700">
-            © 2024 {CANDIDATE_NAME} · Quality Engineering Command Center
+          <div className="flex items-center gap-4">
+            <div className="flex items-center gap-1.5">
+              <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+              <span className="text-[10px] font-mono text-zinc-600">All systems operational</span>
+            </div>
+            <div className="text-[10px] font-mono text-zinc-700">v2.4.1-stable</div>
           </div>
         </motion.div>
       </div>
