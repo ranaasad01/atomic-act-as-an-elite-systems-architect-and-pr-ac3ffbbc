@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { navLinks, APP_NAME, CANDIDATE_TITLE, CANDIDATE_COMPANY } from "@/lib/data";
 import { useSystemStore } from "@/lib/store";
-import { Activity, Menu, X, Zap, Shield, AlertTriangle } from 'lucide-react';
+import { Activity, Menu, X, Zap, Shield, AlertTriangle, CheckCircle, XCircle } from 'lucide-react';
 
 export default function Navbar() {
   const pathname = usePathname();
@@ -16,7 +16,6 @@ export default function Navbar() {
   const systemHealth = useSystemStore((s) => s.systemHealth);
   const passedCount = useSystemStore((s) => s.passedCount);
   const failedCount = useSystemStore((s) => s.failedCount);
-  const p99Latency = useSystemStore((s) => s.p99Latency);
   const isChaosActive = useSystemStore((s) => s.isChaosActive);
   const tickMetrics = useSystemStore((s) => s.tickMetrics);
 
@@ -31,6 +30,11 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", handler);
   }, []);
 
+  // Close mobile menu on route change
+  useEffect(() => {
+    setMobileOpen(false);
+  }, [pathname]);
+
   const healthColor =
     systemHealth >= 80
       ? "text-emerald-400"
@@ -38,12 +42,12 @@ export default function Navbar() {
       ? "text-amber-400"
       : "text-red-400";
 
-  const healthBg =
+  const healthDotColor =
     systemHealth >= 80
-      ? "bg-emerald-500"
+      ? "bg-emerald-400"
       : systemHealth >= 50
-      ? "bg-amber-500"
-      : "bg-red-500";
+      ? "bg-amber-400"
+      : "bg-red-400";
 
   return (
     <>
@@ -59,8 +63,9 @@ export default function Navbar() {
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16">
-            {/* Brand */}
-            <Link href="/" className="flex items-center gap-3 group">
+
+            {/* ── Brand ─────────────────────────────────────────── */}
+            <Link href="/" className="flex items-center gap-3 group flex-shrink-0">
               <div className="relative">
                 <div className="w-8 h-8 rounded-lg bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center group-hover:border-emerald-400/70 transition-all duration-300">
                   <Zap className="w-4 h-4 text-emerald-400" />
@@ -68,17 +73,22 @@ export default function Navbar() {
                 <div className="absolute inset-0 rounded-lg bg-emerald-500/10 blur-sm group-hover:bg-emerald-500/20 transition-all duration-300" />
               </div>
               <div className="hidden sm:block">
-                <div className="text-xs font-mono text-emerald-400 tracking-widest uppercase leading-none">
+                <div className="text-sm font-mono font-semibold text-emerald-400 tracking-widest uppercase leading-none group-hover:text-emerald-300 transition-colors duration-200 relative">
                   {APP_NAME}
+                  <span className="absolute -bottom-0.5 left-0 w-0 h-px bg-emerald-400 group-hover:w-full transition-all duration-300" />
                 </div>
-                <div className="text-[10px] font-mono text-zinc-500 tracking-wider">
+                <div className="text-[10px] font-mono text-zinc-500 tracking-wider mt-0.5">
                   {CANDIDATE_TITLE} · {CANDIDATE_COMPANY}
                 </div>
               </div>
             </Link>
 
-            {/* Desktop Nav */}
-            <nav className="hidden lg:flex items-center gap-1">
+            {/* ── Desktop Nav ───────────────────────────────────── */}
+            <nav
+              role="navigation"
+              aria-label="Main navigation"
+              className="hidden lg:flex items-center gap-1"
+            >
               {navLinks.map((link) => {
                 const isActive =
                   link.href === "/"
@@ -98,23 +108,27 @@ export default function Navbar() {
                             ?.scrollIntoView({ behavior: "smooth" });
                         }
                       }}
-                      className={`relative px-3 py-1.5 text-xs font-mono tracking-wider uppercase transition-all duration-200 rounded-md ${
+                      className={`relative flex items-center gap-2 py-2 px-3 rounded-md text-sm font-mono transition-all duration-200 ${
                         isActive
-                          ? "text-emerald-400 bg-emerald-500/10"
-                          : "text-zinc-400 hover:text-emerald-300 hover:bg-emerald-500/5"
+                          ? "text-emerald-400"
+                          : "text-zinc-400 hover:text-zinc-100"
                       }`}
+                      aria-current={isActive ? "page" : undefined}
                     >
                       {link.label}
                       {link.badge && (
-                        <span className="ml-1.5 px-1 py-0.5 text-[9px] font-mono bg-amber-500/20 text-amber-400 border border-amber-500/30 rounded">
+                        <span
+                          className={`text-[10px] font-mono font-bold px-1.5 py-0.5 rounded-full ${
+                            link.badge === "LIVE"
+                              ? "bg-emerald-500/20 text-emerald-400 border border-emerald-500/30"
+                              : "bg-amber-500/20 text-amber-400 border border-amber-500/30"
+                          }`}
+                        >
                           {link.badge}
                         </span>
                       )}
                       {isActive && (
-                        <motion.div
-                          layoutId="nav-indicator"
-                          className="absolute bottom-0 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-emerald-400"
-                        />
+                        <span className="absolute bottom-0 left-3 right-3 h-0.5 bg-emerald-400 rounded-full" />
                       )}
                     </Link>
                   );
@@ -124,225 +138,178 @@ export default function Navbar() {
                   <Link
                     key={link.href}
                     href={link.href}
-                    className={`relative px-3 py-1.5 text-xs font-mono tracking-wider uppercase transition-all duration-200 rounded-md ${
+                    className={`relative flex items-center gap-2 py-2 px-3 rounded-md text-sm font-mono transition-all duration-200 ${
                       isActive
-                        ? "text-emerald-400 bg-emerald-500/10"
-                        : "text-zinc-400 hover:text-emerald-300 hover:bg-emerald-500/5"
+                        ? "text-emerald-400"
+                        : "text-zinc-400 hover:text-zinc-100"
                     }`}
+                    aria-current={isActive ? "page" : undefined}
                   >
                     {link.label}
                     {link.badge && (
-                      <span className="ml-1.5 px-1 py-0.5 text-[9px] font-mono bg-amber-500/20 text-amber-400 border border-amber-500/30 rounded">
+                      <span
+                        className={`text-[10px] font-mono font-bold px-1.5 py-0.5 rounded-full ${
+                          link.badge === "LIVE"
+                            ? "bg-emerald-500/20 text-emerald-400 border border-emerald-500/30"
+                            : "bg-amber-500/20 text-amber-400 border border-amber-500/30"
+                        }`}
+                      >
                         {link.badge}
                       </span>
                     )}
                     {isActive && (
-                      <motion.div
-                        layoutId="nav-indicator"
-                        className="absolute bottom-0 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-emerald-400"
-                      />
+                      <span className="absolute bottom-0 left-3 right-3 h-0.5 bg-emerald-400 rounded-full" />
                     )}
                   </Link>
                 );
               })}
             </nav>
 
-            {/* Live Status Bar */}
-            <div className="hidden md:flex items-center gap-3">
-              {isChaosActive && (
-                <motion.div
-                  initial={{ opacity: 0, scale: 0.8 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  className="flex items-center gap-1.5 px-2 py-1 bg-red-500/10 border border-red-500/30 rounded-md"
-                >
-                  <AlertTriangle className="w-3 h-3 text-red-400" />
-                  <span className="text-[10px] font-mono text-red-400 tracking-wider">CHAOS</span>
-                </motion.div>
-              )}
+            {/* ── Right: System Status + Mobile Toggle ─────────── */}
+            <div className="flex items-center gap-3">
 
-              <div className="flex items-center gap-2 px-3 py-1.5 bg-zinc-900/80 border border-zinc-800/60 rounded-lg">
+              {/* System Status Pill */}
+              <div className="hidden md:flex items-center gap-3 bg-zinc-900/60 border border-zinc-800/80 rounded-full px-3 py-1.5 text-xs font-mono">
+                {/* Health */}
                 <div className="flex items-center gap-1.5">
-                  <div className={`w-1.5 h-1.5 rounded-full ${healthBg} animate-pulse`} />
-                  <span className={`text-[10px] font-mono ${healthColor} tabular-nums`}>
-                    {systemHealth.toFixed(0)}%
-                  </span>
+                  <span className={`w-2 h-2 rounded-full ${healthDotColor} ${systemHealth >= 80 ? "animate-pulse" : ""}`} />
+                  <span className={healthColor}>{Math.round(systemHealth)}%</span>
                 </div>
-                <div className="w-px h-3 bg-zinc-700" />
+
+                {/* Separator */}
+                <span className="w-px h-3 bg-zinc-700" />
+
+                {/* Pass count */}
                 <div className="flex items-center gap-1">
-                  <Shield className="w-3 h-3 text-emerald-500" />
-                  <span className="text-[10px] font-mono text-emerald-400 tabular-nums">
-                    {passedCount.toLocaleString("en-US")}
-                  </span>
+                  <CheckCircle className="w-3 h-3 text-emerald-400" />
+                  <span className="text-emerald-400">{passedCount.toLocaleString("en-US")}</span>
                 </div>
-                <div className="w-px h-3 bg-zinc-700" />
+
+                {/* Fail count */}
                 <div className="flex items-center gap-1">
-                  <Activity className="w-3 h-3 text-zinc-500" />
-                  <span className="text-[10px] font-mono text-zinc-400 tabular-nums">
-                    {failedCount}
-                  </span>
+                  <XCircle className="w-3 h-3 text-red-400" />
+                  <span className="text-red-400">{failedCount}</span>
                 </div>
-                <div className="w-px h-3 bg-zinc-700" />
-                <span className="text-[10px] font-mono text-cyan-400 tabular-nums">
-                  P99:{p99Latency.toFixed(0)}ms
-                </span>
+
+                {/* Chaos badge */}
+                {isChaosActive && (
+                  <>
+                    <span className="w-px h-3 bg-zinc-700" />
+                    <span className="flex items-center gap-1 text-amber-400 animate-pulse">
+                      <AlertTriangle className="w-3 h-3" />
+                      CHAOS
+                    </span>
+                  </>
+                )}
               </div>
 
+              {/* Mobile menu toggle */}
               <button
-                onClick={() => setMobileOpen(!mobileOpen)}
-                className="lg:hidden p-2 rounded-md text-zinc-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-all duration-200"
-                aria-label="Toggle menu"
+                onClick={() => setMobileOpen((v) => !v)}
+                aria-label="Toggle mobile menu"
+                aria-expanded={mobileOpen}
+                className="lg:hidden w-9 h-9 rounded-lg bg-zinc-900/80 border border-zinc-800 flex items-center justify-center text-zinc-400 hover:text-emerald-400 hover:border-emerald-500/40 transition-all duration-200"
               >
                 {mobileOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
               </button>
             </div>
-
-            {/* Mobile menu button */}
-            <button
-              onClick={() => setMobileOpen(!mobileOpen)}
-              className="lg:hidden p-2 rounded-md text-zinc-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-all duration-200"
-              aria-label="Toggle menu"
-            >
-              {mobileOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
-            </button>
           </div>
-        </div>
-
-        {/* Mobile status bar */}
-        <div className="md:hidden px-4 pb-2 flex items-center gap-3">
-          <div className={`w-1.5 h-1.5 rounded-full ${healthBg} animate-pulse`} />
-          <span className={`text-[10px] font-mono ${healthColor}`}>
-            SYS {systemHealth.toFixed(0)}%
-          </span>
-          <span className="text-[10px] font-mono text-emerald-400">
-            ✓{passedCount.toLocaleString("en-US")}
-          </span>
-          <span className="text-[10px] font-mono text-red-400">
-            ✗{failedCount}
-          </span>
-          <span className="text-[10px] font-mono text-cyan-400">
-            P99:{p99Latency.toFixed(0)}ms
-          </span>
         </div>
       </motion.header>
 
-      {/* Mobile Menu */}
+      {/* ── Mobile Menu ─────────────────────────────────────────── */}
       <AnimatePresence>
         {mobileOpen && (
-          <motion.div
-            initial={{ opacity: 0, x: "100%" }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: "100%" }}
-            transition={{ type: "spring", stiffness: 100, damping: 20 }}
-            className="fixed inset-y-0 right-0 z-40 w-72 bg-[#09090b]/95 backdrop-blur-xl border-l border-emerald-500/20 shadow-[-8px_0_32px_rgba(0,0,0,0.5)] lg:hidden"
-          >
-            <div className="flex flex-col h-full pt-20 pb-8 px-6">
-              <nav className="flex flex-col gap-2">
-                {navLinks.map((link, i) => {
+          <>
+            {/* Backdrop */}
+            <motion.div
+              key="mobile-backdrop"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              className="fixed inset-0 z-40 bg-black/60 backdrop-blur-sm lg:hidden"
+              onClick={() => setMobileOpen(false)}
+            />
+
+            {/* Panel */}
+            <motion.div
+              key="mobile-panel"
+              initial={{ opacity: 0, y: -12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -12 }}
+              transition={{ duration: 0.25, ease: "easeOut" }}
+              className="fixed top-16 left-0 right-0 z-50 lg:hidden bg-[#09090b]/95 backdrop-blur-xl border-b border-zinc-800/80 shadow-2xl"
+            >
+              <div className="max-w-7xl mx-auto px-4 py-4 flex flex-col gap-1">
+                {navLinks.map((link) => {
                   const isActive =
                     link.href === "/"
                       ? pathname === "/"
                       : pathname.startsWith(link.href);
-
-                  const content = (
-                    <motion.div
-                      initial={{ opacity: 0, x: 20 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: i * 0.07 }}
-                      className={`flex items-center justify-between px-4 py-3 rounded-lg border transition-all duration-200 ${
-                        isActive
-                          ? "bg-emerald-500/10 border-emerald-500/30 text-emerald-400"
-                          : "bg-zinc-900/50 border-zinc-800/50 text-zinc-400 hover:border-emerald-500/20 hover:text-emerald-300"
-                      }`}
-                    >
-                      <span className="text-sm font-mono tracking-wider uppercase">
-                        {link.label}
-                      </span>
-                      {link.badge && (
-                        <span className="px-1.5 py-0.5 text-[9px] font-mono bg-amber-500/20 text-amber-400 border border-amber-500/30 rounded">
-                          {link.badge}
-                        </span>
-                      )}
-                    </motion.div>
-                  );
-
-                  if (link.type === "anchor") {
-                    return (
-                      <Link
-                        key={link.href}
-                        href={pathname === "/" ? link.href : `/${link.href}`}
-                        onClick={(e) => {
-                          if (pathname === "/") {
-                            e.preventDefault();
-                            document
-                              .querySelector(link.href)
-                              ?.scrollIntoView({ behavior: "smooth" });
-                          }
-                          setMobileOpen(false);
-                        }}
-                      >
-                        {content}
-                      </Link>
-                    );
-                  }
 
                   return (
                     <Link
                       key={link.href}
                       href={link.href}
                       onClick={() => setMobileOpen(false)}
+                      aria-current={isActive ? "page" : undefined}
+                      className={`flex items-center justify-between w-full py-3 px-4 rounded-lg text-sm font-mono transition-all duration-200 ${
+                        isActive
+                          ? "bg-emerald-500/10 text-emerald-400 border border-emerald-500/20"
+                          : "text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800/60"
+                      }`}
                     >
-                      {content}
+                      <span className="flex items-center gap-2">
+                        {isActive && (
+                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                        )}
+                        {link.label}
+                      </span>
+                      {link.badge && (
+                        <span
+                          className={`text-[10px] font-mono font-bold px-1.5 py-0.5 rounded-full ${
+                            link.badge === "LIVE"
+                              ? "bg-emerald-500/20 text-emerald-400 border border-emerald-500/30"
+                              : "bg-amber-500/20 text-amber-400 border border-amber-500/30"
+                          }`}
+                        >
+                          {link.badge}
+                        </span>
+                      )}
                     </Link>
                   );
                 })}
-              </nav>
 
-              <div className="mt-auto pt-6 border-t border-zinc-800/50">
-                <div className="text-[10px] font-mono text-zinc-600 tracking-widest uppercase mb-3">
-                  System Status
-                </div>
-                <div className="grid grid-cols-2 gap-2">
-                  <div className="px-3 py-2 bg-zinc-900/50 border border-zinc-800/50 rounded-lg">
-                    <div className="text-[9px] font-mono text-zinc-600 uppercase tracking-wider">Health</div>
-                    <div className={`text-sm font-mono font-bold ${healthColor}`}>
-                      {systemHealth.toFixed(0)}%
-                    </div>
-                  </div>
-                  <div className="px-3 py-2 bg-zinc-900/50 border border-zinc-800/50 rounded-lg">
-                    <div className="text-[9px] font-mono text-zinc-600 uppercase tracking-wider">P99</div>
-                    <div className="text-sm font-mono font-bold text-cyan-400">
-                      {p99Latency.toFixed(0)}ms
-                    </div>
-                  </div>
-                  <div className="px-3 py-2 bg-zinc-900/50 border border-zinc-800/50 rounded-lg">
-                    <div className="text-[9px] font-mono text-zinc-600 uppercase tracking-wider">Passed</div>
-                    <div className="text-sm font-mono font-bold text-emerald-400">
-                      {passedCount.toLocaleString("en-US")}
-                    </div>
-                  </div>
-                  <div className="px-3 py-2 bg-zinc-900/50 border border-zinc-800/50 rounded-lg">
-                    <div className="text-[9px] font-mono text-zinc-600 uppercase tracking-wider">Failed</div>
-                    <div className="text-sm font-mono font-bold text-red-400">
-                      {failedCount}
+                {/* System health in mobile menu */}
+                <div className="mt-3 pt-3 border-t border-zinc-800/60">
+                  <div className="flex items-center justify-between px-4 py-2 rounded-lg bg-zinc-900/60 border border-zinc-800/60">
+                    <span className="text-xs font-mono text-zinc-500">System Health</span>
+                    <div className="flex items-center gap-3 text-xs font-mono">
+                      <div className="flex items-center gap-1.5">
+                        <span className={`w-2 h-2 rounded-full ${healthDotColor}`} />
+                        <span className={healthColor}>{Math.round(systemHealth)}%</span>
+                      </div>
+                      <div className="flex items-center gap-1">
+                        <CheckCircle className="w-3 h-3 text-emerald-400" />
+                        <span className="text-emerald-400">{passedCount.toLocaleString("en-US")}</span>
+                      </div>
+                      <div className="flex items-center gap-1">
+                        <XCircle className="w-3 h-3 text-red-400" />
+                        <span className="text-red-400">{failedCount}</span>
+                      </div>
+                      {isChaosActive && (
+                        <span className="flex items-center gap-1 text-amber-400 animate-pulse">
+                          <AlertTriangle className="w-3 h-3" />
+                          CHAOS
+                        </span>
+                      )}
                     </div>
                   </div>
                 </div>
               </div>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      {/* Mobile overlay */}
-      <AnimatePresence>
-        {mobileOpen && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setMobileOpen(false)}
-            className="fixed inset-0 z-30 bg-black/60 backdrop-blur-sm lg:hidden"
-          />
+            </motion.div>
+          </>
         )}
       </AnimatePresence>
     </>

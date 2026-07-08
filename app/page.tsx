@@ -3,7 +3,7 @@
 import { motion, useReducedMotion, type Variants } from "framer-motion";
 import Link from "next/link";
 import { useEffect, useState, useRef } from "react";
-import { Activity, AlertTriangle, ArrowRight, CheckCircle, ChevronRight, Circle, Clock, Code, FileCode, Code2 as Github, Briefcase as Linkedin, Mail, Shield, Sparkles, Terminal, Zap, GitBranch, Star, Eye, Search, Settings, Bell } from 'lucide-react';
+import { Activity, AlertTriangle, ArrowRight, CheckCircle, ChevronRight, Circle, Clock, Code, FileCode, Code2 as Github, Briefcase as Linkedin, Mail, Shield, Sparkles, Terminal, Zap, GitBranch, Star, Eye, Search, Settings, Bell, Phone, MapPin } from 'lucide-react';
 import {
   fadeInUp,
   fadeIn,
@@ -33,150 +33,123 @@ const EXPERTISE_PILLARS = [
   {
     icon: "terminal",
     label: "Test Automation",
-    desc: "Playwright, Cypress, Selenium WebDriver — cross-browser, headless, CI-native suites with 95%+ coverage targets.",
+    desc: "Playwright E2E automation for critical flows, regression coverage, and UI validation across web and desktop platforms.",
     accent: "emerald",
-    stat: "95%",
-    statLabel: "Coverage",
+    stat: "E2E",
+    statLabel: "Playwright",
   },
   {
     icon: "activity",
-    label: "Performance Engineering",
-    desc: "JMeter, k6, Gatling — Poisson-load models, P99 SLA gates, and real-time latency regression detection.",
+    label: "Performance Testing",
+    desc: "JMeter load and performance testing to validate system behavior under stress conditions and SLA thresholds.",
     accent: "cyan",
-    stat: "10k+",
-    statLabel: "RPS Tested",
+    stat: "JMeter",
+    statLabel: "Load Tests",
   },
   {
     icon: "shield",
     label: "Security Testing",
-    desc: "OWASP Top-10 validation, DAST with ZAP, API fuzzing, and dependency vulnerability scanning in every pipeline.",
+    desc: "OTP verification, session handling, RBAC enforcement, malware scanning, and encryption/decryption validation.",
     accent: "amber",
-    stat: "OWASP",
-    statLabel: "Compliant",
+    stat: "RBAC",
+    statLabel: "Auth Flows",
   },
   {
     icon: "zap",
-    label: "Chaos Engineering",
-    desc: "Fault injection, network partition simulation, and resilience gate enforcement before every production deploy.",
+    label: "API Testing",
+    desc: "Postman API request/response validation, data integrity checks, error handling, and endpoint verification.",
     accent: "violet",
-    stat: "99.9%",
-    statLabel: "Uptime SLA",
+    stat: "REST",
+    statLabel: "Postman",
   },
   {
     icon: "code",
-    label: "API & Contract Testing",
-    desc: "Postman, REST Assured, Pact — consumer-driven contracts, schema validation, and Veridat API integrity checks.",
+    label: "Manual & Exploratory",
+    desc: "Functional, regression, usability, compatibility, and exploratory testing across web, mobile, and desktop.",
     accent: "rose",
-    stat: "100%",
-    statLabel: "Contract Pass",
+    stat: "500+",
+    statLabel: "Test Cases",
   },
   {
     icon: "gitbranch",
-    label: "DevOps Integration",
-    desc: "GitHub Actions, Jenkins, Docker — quality gates embedded at every pipeline stage with zero-tolerance failure policies.",
+    label: "Bug Reporting",
+    desc: "Structured bug reporting with clear reproduction steps, expected vs actual results, tracked in ClickUp and Jira.",
     accent: "sky",
-    stat: "Zero",
-    statLabel: "Escape Rate",
+    stat: "200+",
+    statLabel: "Bugs Filed",
   },
 ];
 
 const TECH_STACK = [
-  { name: "Playwright", category: "Automation", level: 95 },
-  { name: "Cypress", category: "Automation", level: 90 },
-  { name: "Selenium", category: "Automation", level: 88 },
-  { name: "JMeter", category: "Performance", level: 92 },
-  { name: "k6", category: "Performance", level: 85 },
-  { name: "Postman", category: "API", level: 96 },
-  { name: "Python", category: "Language", level: 90 },
-  { name: "TypeScript", category: "Language", level: 87 },
-  { name: "Docker", category: "DevOps", level: 83 },
-  { name: "GitHub Actions", category: "DevOps", level: 91 },
-  { name: "Jenkins", category: "DevOps", level: 86 },
-  { name: "OWASP ZAP", category: "Security", level: 80 },
+  { name: "Playwright", category: "Automation", level: 88 },
+  { name: "Postman", category: "API", level: 93 },
+  { name: "JMeter", category: "Performance", level: 82 },
+  { name: "Manual Testing", category: "Testing", level: 95 },
+  { name: "Functional Testing", category: "Testing", level: 95 },
+  { name: "Regression Testing", category: "Testing", level: 92 },
+  { name: "Exploratory Testing", category: "Testing", level: 90 },
+  { name: "API Testing", category: "API", level: 93 },
+  { name: "Git", category: "DevOps", level: 85 },
+  { name: "Agile / Scrum", category: "Methodology", level: 88 },
+  { name: "JavaScript", category: "Development", level: 80 },
+  { name: "MySQL", category: "Database", level: 75 },
 ];
 
 const EXPERIENCE_TIMELINE = [
   {
     company: "DaticsAI",
-    role: "SQA Engineer",
-    period: "2023 — Present",
+    role: "Software Quality Assurance Engineer",
+    period: "Oct 2025 – Present",
     location: "Lahore, Pakistan",
     highlights: [
-      "Architected end-to-end Playwright automation suite reducing regression cycle from 4 days to 3 hours",
-      "Implemented chaos engineering gates blocking 12 critical production incidents in Q1 2024",
-      "Built real-time performance telemetry dashboard tracking P99 latency across 8 microservices",
-      "Established OWASP-compliant security testing pipeline integrated with every PR merge",
+      "Validated API request/response behavior, data integrity, and error handling",
+      "Conducted desktop testing across macOS, Linux, and Windows",
+      "Executed manual web and mobile testing (functional, UI, usability)",
+      "Implemented E2E test automation using Playwright for critical flows and regression coverage",
     ],
     accent: "emerald",
   },
   {
-    company: "FreelanceQA",
-    role: "Independent QA Consultant",
-    period: "2022 — 2023",
-    location: "Remote",
+    company: "DaticsAI",
+    role: "SQA Engineer Intern",
+    period: "Prior to Oct 2025",
+    location: "Lahore, Pakistan",
     highlights: [
-      "Delivered API test automation frameworks for 6 SaaS clients using Postman and REST Assured",
-      "Reduced client defect escape rates by an average of 73% through structured test strategy",
-      "Designed JMeter load profiles simulating 5,000 concurrent users for e-commerce platforms",
+      "Conducted manual web/mobile testing and Postman API testing",
+      "Authored test cases and filed structured bug reports",
+      "Gained hands-on experience across the full SDLC",
     ],
     accent: "cyan",
   },
-];
-
-const METRICS_SHOWCASE = [
-  { label: "Test Cases Authored", value: "4,200+", icon: "file" },
-  { label: "Bugs Caught Pre-Prod", value: "1,800+", icon: "shield" },
-  { label: "Pipeline Runs Gated", value: "12,000+", icon: "zap" },
-  { label: "Avg Coverage Achieved", value: "94.7%", icon: "activity" },
-];
-
-const TERMINAL_LINES = [
-  { type: "cmd", text: "$ playwright test --project=chromium --reporter=json" },
-  { type: "pass", text: "✓ [chromium] › auth/login.spec.ts:12 › valid credentials" },
-  { type: "pass", text: "✓ [chromium] › auth/login.spec.ts:28 › MFA flow" },
-  { type: "pass", text: "✓ [chromium] › dashboard/metrics.spec.ts:44 › P99 widget renders" },
-  { type: "warn", text: "⚠ [chromium] › api/veridat.spec.ts:91 › retry 1/3 (latency spike)" },
-  { type: "pass", text: "✓ [chromium] › api/veridat.spec.ts:91 › Veridat integrity check" },
-  { type: "cmd", text: "$ k6 run --vus 500 --duration 60s load-profile.js" },
-  { type: "info", text: "  http_req_duration p(99)=142ms ✓ SLA < 200ms" },
-  { type: "info", text: "  http_reqs=31,240 | checks=100.00% | errors=0.00%" },
-  { type: "pass", text: "✓ Performance gate PASSED — deploying to staging" },
-  { type: "cmd", text: "$ chaos inject --fault=network-partition --target=auth-svc" },
-  { type: "warn", text: "⚡ Fault injected: auth-svc latency +340ms" },
-  { type: "pass", text: "✓ Circuit breaker triggered — fallback active" },
-  { type: "pass", text: "✓ Resilience gate PASSED" },
-];
-
-const PAGES_PREVIEW = [
   {
-    href: "/automation",
-    title: "Automation Suite",
-    badge: "LIVE",
-    desc: "High-throughput Playwright and Cypress suites with real-time pass/fail telemetry, flakiness regression index, and BiHelix test-case stream.",
-    accent: "emerald",
-    icon: "terminal",
-  },
-  {
-    href: "/pipeline",
-    title: "Pipeline Gate",
-    badge: "CHAOS",
-    desc: "Conveyor DevOps gate timeline from Lint to Security, with live chaos fault injection controls and resilience scoring.",
+    company: "Tech Hero",
+    role: "Front-End Developer Intern",
+    period: "June 2024 – June 2025",
+    location: "Pakistan",
+    highlights: [
+      "Built responsive web applications using HTML, CSS, JavaScript, and jQuery",
+      "Collaborated with design and backend teams on feature delivery",
+    ],
     accent: "amber",
-    icon: "zap",
-  },
-  {
-    href: "/methodology",
-    title: "Methodology",
-    badge: "DEEP",
-    desc: "Deep-tech testing philosophy: shift-left contracts, mutation testing, observability-driven QA, and the quality engineering manifesto.",
-    accent: "cyan",
-    icon: "shield",
   },
 ];
+
+const VERIDAT_PROJECT = {
+  name: "Veridat Data Marketplace",
+  url: "https://veridat-demo.daticsai.com/",
+  highlights: [
+    "End-to-end testing across Web, Desktop, and Admin Panel modules",
+    "Large file uploads, folder handling, cloud imports (Google Drive, OneDrive)",
+    "Stripe payment, KYC flows, seller/buyer onboarding, and admin validations",
+    "OTP verification, session handling, and role-based access control (RBAC)",
+    "Real-time buyer/seller chat, message ordering, and transactional email workflows",
+    "Malware scanning, encryption/decryption, and download integrity checks",
+  ],
+};
 
 // ─── Icon resolver ───────────────────────────────────────────────────────────
 
-function IconFor({ name, className }: { name: string; className?: string }) {
+function PillarIcon({ name, className }: { name: string; className?: string }) {
   const cls = className ?? "w-5 h-5";
   switch (name) {
     case "terminal": return <Terminal className={cls} />;
@@ -185,76 +158,78 @@ function IconFor({ name, className }: { name: string; className?: string }) {
     case "zap": return <Zap className={cls} />;
     case "code": return <Code className={cls} />;
     case "gitbranch": return <GitBranch className={cls} />;
-    case "file": return <FileCode className={cls} />;
     default: return <Circle className={cls} />;
   }
 }
 
-// ─── Accent helpers ──────────────────────────────────────────────────────────
+// ─── Accent colour maps ──────────────────────────────────────────────────────
 
-function accentText(a: string) {
-  switch (a) {
-    case "emerald": return "text-emerald-400";
-    case "cyan": return "text-cyan-400";
-    case "amber": return "text-amber-400";
-    case "violet": return "text-violet-400";
-    case "rose": return "text-rose-400";
-    case "sky": return "text-sky-400";
-    default: return "text-emerald-400";
-  }
-}
-function accentBorder(a: string) {
-  switch (a) {
-    case "emerald": return "border-emerald-500/30";
-    case "cyan": return "border-cyan-500/30";
-    case "amber": return "border-amber-500/30";
-    case "violet": return "border-violet-500/30";
-    case "rose": return "border-rose-500/30";
-    case "sky": return "border-sky-500/30";
-    default: return "border-emerald-500/30";
-  }
-}
-function accentBg(a: string) {
-  switch (a) {
-    case "emerald": return "bg-emerald-500/10";
-    case "cyan": return "bg-cyan-500/10";
-    case "amber": return "bg-amber-500/10";
-    case "violet": return "bg-violet-500/10";
-    case "rose": return "bg-rose-500/10";
-    case "sky": return "bg-sky-500/10";
-    default: return "bg-emerald-500/10";
-  }
-}
-function accentGlow(a: string) {
-  switch (a) {
-    case "emerald": return "shadow-[0_0_24px_rgba(16,185,129,0.15)]";
-    case "cyan": return "shadow-[0_0_24px_rgba(6,182,212,0.15)]";
-    case "amber": return "shadow-[0_0_24px_rgba(245,158,11,0.15)]";
-    case "violet": return "shadow-[0_0_24px_rgba(139,92,246,0.15)]";
-    case "rose": return "shadow-[0_0_24px_rgba(244,63,94,0.15)]";
-    case "sky": return "shadow-[0_0_24px_rgba(14,165,233,0.15)]";
-    default: return "shadow-[0_0_24px_rgba(16,185,129,0.15)]";
-  }
-}
+const ACCENT_BG: Record<string, string> = {
+  emerald: "bg-emerald-500/15 border-emerald-500/30",
+  cyan: "bg-cyan-500/15 border-cyan-500/30",
+  amber: "bg-amber-500/15 border-amber-500/30",
+  violet: "bg-violet-500/15 border-violet-500/30",
+  rose: "bg-rose-500/15 border-rose-500/30",
+  sky: "bg-sky-500/15 border-sky-500/30",
+};
 
-// ─── Sparkline component ─────────────────────────────────────────────────────
+const ACCENT_ICON: Record<string, string> = {
+  emerald: "bg-emerald-500/20 text-emerald-400",
+  cyan: "bg-cyan-500/20 text-cyan-400",
+  amber: "bg-amber-500/20 text-amber-400",
+  violet: "bg-violet-500/20 text-violet-400",
+  rose: "bg-rose-500/20 text-rose-400",
+  sky: "bg-sky-500/20 text-sky-400",
+};
 
-function Sparkline({ values, color }: { values: number[]; color: string }) {
-  const max = Math.max(...values, 1);
-  const min = Math.min(...values, 0);
+const ACCENT_TEXT: Record<string, string> = {
+  emerald: "text-emerald-400",
+  cyan: "text-cyan-400",
+  amber: "text-amber-400",
+  violet: "text-violet-400",
+  rose: "text-rose-400",
+  sky: "text-sky-400",
+};
+
+const ACCENT_BAR: Record<string, string> = {
+  Automation: "bg-emerald-500",
+  API: "bg-cyan-500",
+  Performance: "bg-amber-500",
+  Testing: "bg-violet-500",
+  DevOps: "bg-sky-500",
+  Methodology: "bg-rose-500",
+  Development: "bg-orange-500",
+  Database: "bg-indigo-500",
+};
+
+const CATEGORY_BADGE: Record<string, string> = {
+  Automation: "bg-emerald-500/15 text-emerald-400 border-emerald-500/30",
+  API: "bg-cyan-500/15 text-cyan-400 border-cyan-500/30",
+  Performance: "bg-amber-500/15 text-amber-400 border-amber-500/30",
+  Testing: "bg-violet-500/15 text-violet-400 border-violet-500/30",
+  DevOps: "bg-sky-500/15 text-sky-400 border-sky-500/30",
+  Methodology: "bg-rose-500/15 text-rose-400 border-rose-500/30",
+  Development: "bg-orange-500/15 text-orange-400 border-orange-500/30",
+  Database: "bg-indigo-500/15 text-indigo-400 border-indigo-500/30",
+};
+
+// ─── Sparkline ───────────────────────────────────────────────────────────────
+
+function Sparkline({ data, color = "#10b981" }: { data: number[]; color?: string }) {
+  const max = Math.max(...data);
+  const min = Math.min(...data);
   const range = max - min || 1;
-  const w = 120;
-  const h = 36;
-  const pts = values
+  const w = 80;
+  const h = 28;
+  const pts = data
     .map((v, i) => {
-      const x = (i / (values.length - 1)) * w;
+      const x = (i / (data.length - 1)) * w;
       const y = h - ((v - min) / range) * h;
       return `${x},${y}`;
     })
     .join(" ");
-
   return (
-    <svg width={w} height={h} viewBox={`0 0 ${w} ${h}`} className="overflow-visible">
+    <svg width={w} height={h} className="opacity-80">
       <polyline
         points={pts}
         fill="none"
@@ -262,706 +237,580 @@ function Sparkline({ values, color }: { values: number[]; color: string }) {
         strokeWidth="1.5"
         strokeLinecap="round"
         strokeLinejoin="round"
-        opacity="0.8"
-      />
-      <polyline
-        points={`0,${h} ${pts} ${w},${h}`}
-        fill={color}
-        opacity="0.08"
-        strokeWidth="0"
       />
     </svg>
   );
 }
 
-// ─── Live metric ticker ──────────────────────────────────────────────────────
+// ─── Live metric card ────────────────────────────────────────────────────────
 
-function LiveMetricBadge() {
-  const systemHealth = useSystemStore((s) => s.systemHealth);
-  const passedCount = useSystemStore((s) => s.passedCount);
-  const failedCount = useSystemStore((s) => s.failedCount);
-  const p99Latency = useSystemStore((s) => s.p99Latency);
-
-  const healthColor =
-    systemHealth >= 80 ? "text-emerald-400" : systemHealth >= 50 ? "text-amber-400" : "text-red-400";
-
+function MetricCard({
+  label,
+  value,
+  unit,
+  sparkData,
+  color,
+  sub,
+}: {
+  label: string;
+  value: number;
+  unit: string;
+  sparkData: number[];
+  color: string;
+  sub: string;
+}) {
   return (
-    <motion.div
-      variants={fadeIn}
-      initial="hidden"
-      animate="visible"
-      className="flex flex-wrap items-center gap-3 text-xs font-mono"
-    >
-      <span className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-zinc-900 border border-zinc-800">
-        <span className={`w-1.5 h-1.5 rounded-full ${systemHealth >= 80 ? "bg-emerald-400" : systemHealth >= 50 ? "bg-amber-400" : "bg-red-400"} animate-pulse`} />
-        <span className={healthColor}>SYS {systemHealth}%</span>
-      </span>
-      <span className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-zinc-900 border border-zinc-800">
-        <CheckCircle className="w-3 h-3 text-emerald-400" />
-        <span className="text-emerald-400">{passedCount} PASS</span>
-      </span>
-      <span className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-zinc-900 border border-zinc-800">
-        <AlertTriangle className="w-3 h-3 text-red-400" />
-        <span className="text-red-400">{failedCount} FAIL</span>
-      </span>
-      <span className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-zinc-900 border border-zinc-800">
-        <Clock className="w-3 h-3 text-cyan-400" />
-        <span className="text-cyan-400">P99 {p99Latency}ms</span>
-      </span>
-    </motion.div>
-  );
-}
-
-// ─── Mini terminal ───────────────────────────────────────────────────────────
-
-function MiniTerminal() {
-  const [visibleLines, setVisibleLines] = useState<number>(0);
-  const shouldReduce = useReducedMotion();
-
-  useEffect(() => {
-    if (shouldReduce) {
-      setVisibleLines(TERMINAL_LINES.length);
-      return;
-    }
-    let i = 0;
-    const tick = () => {
-      i += 1;
-      setVisibleLines(i);
-      if (i < TERMINAL_LINES.length) {
-        setTimeout(tick, 320 + Math.floor(i * 40));
-      } else {
-        setTimeout(() => setVisibleLines(0), 3000);
-        setTimeout(() => {
-          i = 0;
-          tick();
-        }, 3400);
-      }
-    };
-    const t = setTimeout(tick, 800);
-    return () => clearTimeout(t);
-  }, [shouldReduce]);
-
-  const lineColor = (type: string) => {
-    switch (type) {
-      case "pass": return "text-emerald-400";
-      case "warn": return "text-amber-400";
-      case "cmd": return "text-cyan-300";
-      case "info": return "text-zinc-400";
-      default: return "text-zinc-300";
-    }
-  };
-
-  return (
-    <div className="rounded-xl border border-zinc-800 bg-[#0a0a0c] overflow-hidden shadow-[0_8px_32px_rgba(0,0,0,0.4)]">
-      {/* Terminal header */}
-      <div className="flex items-center gap-2 px-4 py-2.5 border-b border-zinc-800 bg-zinc-900/60">
-        <span className="w-2.5 h-2.5 rounded-full bg-red-500/70" />
-        <span className="w-2.5 h-2.5 rounded-full bg-amber-500/70" />
-        <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/70" />
-        <span className="ml-2 text-[10px] font-mono text-zinc-500 tracking-widest">QE-TERMINAL — LIVE STREAM</span>
-        <span className="ml-auto flex items-center gap-1">
-          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-          <span className="text-[9px] font-mono text-emerald-400">ACTIVE</span>
-        </span>
+    <div className="rounded-xl border border-zinc-800/60 bg-zinc-900/50 backdrop-blur-sm p-4 flex flex-col gap-2 hover:border-zinc-700/60 transition-colors duration-200">
+      <div className="flex items-center justify-between">
+        <span className="text-xs font-mono text-zinc-500 uppercase tracking-widest">{label}</span>
+        <Sparkline data={sparkData} color={color} />
       </div>
-      {/* Lines */}
-      <div className="p-4 font-mono text-[11px] leading-relaxed min-h-[220px] space-y-0.5 overflow-hidden">
-        {TERMINAL_LINES.slice(0, visibleLines).map((line, i) => (
-          <motion.div
-            key={i}
-            variants={terminalReveal}
-            initial="hidden"
-            animate="visible"
-            className={lineColor(line.type)}
-          >
-            {line.text}
-          </motion.div>
-        ))}
-        <span className="inline-block w-2 h-3.5 bg-emerald-400/70 animate-pulse ml-0.5" />
+      <div className="flex items-end gap-1">
+        <span className="text-2xl font-bold text-zinc-100 tabular-nums">{value}</span>
+        <span className="text-sm text-zinc-400 mb-0.5">{unit}</span>
       </div>
+      <span className="text-xs text-zinc-500">{sub}</span>
     </div>
   );
 }
 
-// ─── Telemetry sparklines panel ──────────────────────────────────────────────
-
-function TelemetryPanel() {
-  const [rpsHistory, setRpsHistory] = useState<number[]>([120, 145, 132, 178, 165, 190, 210, 198, 225, 240]);
-  const [latHistory, setLatHistory] = useState<number[]>([88, 92, 105, 98, 112, 99, 142, 118, 95, 108]);
-  const [flakyHistory, setFlakyHistory] = useState<number[]>([2.1, 1.8, 2.4, 1.5, 1.9, 2.2, 1.7, 1.3, 1.6, 1.4]);
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setRpsHistory((prev) => {
-        const last = prev[prev.length - 1] ?? 200;
-        const next = Math.max(80, Math.min(400, last + (Math.random() - 0.45) * 40));
-        return [...prev.slice(-19), Math.round(next)];
-      });
-      setLatHistory((prev) => {
-        const last = prev[prev.length - 1] ?? 100;
-        const next = Math.max(40, Math.min(280, last + (Math.random() - 0.45) * 30));
-        return [...prev.slice(-19), Math.round(next)];
-      });
-      setFlakyHistory((prev) => {
-        const last = prev[prev.length - 1] ?? 2;
-        const next = Math.max(0.2, Math.min(5, last + (Math.random() - 0.5) * 0.4));
-        return [...prev.slice(-19), parseFloat(next.toFixed(2))];
-      });
-    }, 1200);
-    return () => clearInterval(interval);
-  }, []);
-
-  const panels = [
-    {
-      label: "Throughput (RPS)",
-      values: rpsHistory,
-      color: "#10b981",
-      current: rpsHistory[rpsHistory.length - 1] ?? 0,
-      unit: "req/s",
-    },
-    {
-      label: "P99 Latency",
-      values: latHistory,
-      color: "#06b6d4",
-      current: latHistory[latHistory.length - 1] ?? 0,
-      unit: "ms",
-    },
-    {
-      label: "Flakiness Index",
-      values: flakyHistory,
-      color: "#f59e0b",
-      current: flakyHistory[flakyHistory.length - 1] ?? 0,
-      unit: "%",
-    },
-  ];
-
-  return (
-    <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-      {panels.map((p) => (
-        <div
-          key={p.label}
-          className="rounded-xl border border-zinc-800 bg-zinc-900/60 p-4 flex flex-col gap-2"
-        >
-          <div className="text-[10px] font-mono text-zinc-500 tracking-widest uppercase">{p.label}</div>
-          <div className="flex items-end justify-between">
-            <span className="text-2xl font-mono font-bold" style={{ color: p.color }}>
-              {p.current}
-              <span className="text-xs text-zinc-500 ml-1">{p.unit}</span>
-            </span>
-            <Sparkline values={p.values} color={p.color} />
-          </div>
-        </div>
-      ))}
-    </div>
-  );
-}
-
-// ─── Main page ───────────────────────────────────────────────────────────────
+// ─── Page ────────────────────────────────────────────────────────────────────
 
 export default function HomePage() {
-  const shouldReduce = useReducedMotion();
-  const tickMetrics = useSystemStore((s) => s.tickMetrics);
+  const shouldReduceMotion = useReducedMotion();
+
+  const systemHealth = useSystemStore((s) => s.systemHealth);
+  const p99Latency = useSystemStore((s) => s.p99Latency);
+  const passedCount = useSystemStore((s) => s.passedCount);
+  const failedCount = useSystemStore((s) => s.failedCount);
+  const throughputRps = useSystemStore((s) => s.throughputRps);
+  const flakinessIndex = useSystemStore((s) => s.flakinessIndex);
+
+  // Sparkline history
+  const [latencyHistory, setLatencyHistory] = useState<number[]>([120, 135, 128, 142, 138, 155, 142]);
+  const [rpsHistory, setRpsHistory] = useState<number[]>([2100, 2300, 2250, 2400, 2380, 2420, 2400]);
+  const [healthHistory, setHealthHistory] = useState<number[]>([96, 97, 95, 98, 97, 96, 98]);
 
   useEffect(() => {
-    const interval = setInterval(tickMetrics, 2000);
-    return () => clearInterval(interval);
-  }, [tickMetrics]);
+    const id = setInterval(() => {
+      setLatencyHistory((h) => [...h.slice(-6), p99Latency + Math.round((Math.random() - 0.5) * 20)]);
+      setRpsHistory((h) => [...h.slice(-6), throughputRps + Math.round((Math.random() - 0.5) * 200)]);
+      setHealthHistory((h) => [...h.slice(-6), systemHealth + Math.round((Math.random() - 0.5) * 3)]);
+    }, 2000);
+    return () => clearInterval(id);
+  }, [p99Latency, throughputRps, systemHealth]);
 
-  // Stagger variant for expertise cards
-  const cardStagger: Variants = {
-    hidden: {},
-    visible: { transition: { staggerChildren: 0.08, delayChildren: 0.15 } },
-  };
+  const containerVariants: Variants = shouldReduceMotion
+    ? { hidden: { opacity: 0 }, visible: { opacity: 1 } }
+    : staggerContainer;
 
   return (
-    <main className="relative min-h-screen bg-[#09090b] text-zinc-100 overflow-x-hidden">
-      {/* Grid matrix overlay */}
-      <div
-        className="pointer-events-none fixed inset-0 z-0 opacity-[0.03]"
-        style={{
-          backgroundImage:
-            "linear-gradient(rgba(16,185,129,1) 1px, transparent 1px), linear-gradient(90deg, rgba(16,185,129,1) 1px, transparent 1px)",
-          backgroundSize: "40px 40px",
-        }}
-      />
-
-      {/* Radial glow */}
-      <div className="pointer-events-none fixed inset-0 z-0">
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[500px] bg-emerald-500/5 rounded-full blur-[120px]" />
-        <div className="absolute top-1/3 right-0 w-[400px] h-[400px] bg-cyan-500/4 rounded-full blur-[100px]" />
-      </div>
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
       {/* ── HERO ─────────────────────────────────────────────────────────── */}
-      <section id="hero" className="relative z-10 pt-28 pb-20 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-            {/* Left: identity */}
-            <motion.div
-              variants={shouldReduce ? fadeIn : staggerContainer}
-              initial="hidden"
-              animate="visible"
-              className="flex flex-col gap-6"
-            >
-              {/* Status badge */}
-              <motion.div variants={fadeInUp} className="flex items-center gap-3">
-                <LiveMetricBadge />
-              </motion.div>
+      <motion.section
+        initial="hidden"
+        animate="visible"
+        variants={containerVariants}
+        className="pt-28 pb-20"
+      >
+        <div className="grid lg:grid-cols-2 gap-12 items-center">
+          {/* Left: copy */}
+          <motion.div variants={fadeInUp} className="space-y-6">
+            {/* Status badge */}
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 text-emerald-400 text-xs font-mono tracking-widest uppercase">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+              Available for Opportunities
+            </div>
 
-              {/* Role label */}
-              <motion.div variants={fadeInUp}>
-                <span className="inline-flex items-center gap-2 text-[11px] font-mono tracking-widest text-emerald-400 uppercase border border-emerald-500/30 bg-emerald-500/8 px-3 py-1.5 rounded-full">
-                  <Sparkles className="w-3 h-3" />
-                  {CANDIDATE_TITLE} · {CANDIDATE_COMPANY}
-                </span>
-              </motion.div>
-
-              {/* Name */}
-              <motion.h1
-                variants={fadeInUp}
-                className="text-5xl sm:text-6xl lg:text-7xl font-black tracking-tight text-balance leading-[0.95]"
-              >
-                <span className="text-zinc-100">{CANDIDATE_NAME.split(" ")[0]}</span>
-                <br />
-                <span className="text-zinc-100">{CANDIDATE_NAME.split(" ").slice(1).join(" ")}</span>
-                <br />
+            {/* Name */}
+            <div>
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight">
                 <span className="bg-gradient-to-r from-emerald-400 via-cyan-400 to-emerald-300 bg-clip-text text-transparent">
-                  Quality Engineer
+                  {CANDIDATE_NAME}
                 </span>
-              </motion.h1>
-
-              {/* Tagline */}
-              <motion.p
-                variants={fadeInUp}
-                className="text-base sm:text-lg text-zinc-400 leading-relaxed max-w-lg text-pretty"
-              >
-                Building bulletproof software through chaos engineering, high-throughput automation, and
-                data-driven quality gates. Every test is a contract with production.
-              </motion.p>
-
-              {/* CTAs */}
-              <motion.div variants={fadeInUp} className="flex flex-wrap gap-3">
-                <Link
-                  href="/automation"
-                  className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-black font-semibold text-sm transition-all duration-200 shadow-[0_0_20px_rgba(16,185,129,0.3)] hover:shadow-[0_0_32px_rgba(16,185,129,0.5)]"
-                >
-                  <Terminal className="w-4 h-4" />
-                  View Automation Suite
-                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-200" />
-                </Link>
-                <Link
-                  href="/pipeline"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-zinc-700 hover:border-amber-500/50 bg-zinc-900/60 hover:bg-amber-500/8 text-zinc-300 hover:text-amber-300 font-semibold text-sm transition-all duration-200"
-                >
-                  <Zap className="w-4 h-4" />
-                  Chaos Pipeline
-                </Link>
-              </motion.div>
-
-              {/* Contact links */}
-              <motion.div variants={fadeInUp} className="flex items-center gap-4 pt-2">
-                <a
-                  href={CANDIDATE_GITHUB}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-2 text-xs font-mono text-zinc-500 hover:text-emerald-400 transition-colors duration-200"
-                >
-                  <Github className="w-4 h-4" />
-                  GitHub
-                </a>
-                <a
-                  href={CANDIDATE_LINKEDIN}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-2 text-xs font-mono text-zinc-500 hover:text-cyan-400 transition-colors duration-200"
-                >
-                  <Linkedin className="w-4 h-4" />
-                  LinkedIn
-                </a>
-                <a
-                  href={`mailto:${CANDIDATE_EMAIL}`}
-                  className="flex items-center gap-2 text-xs font-mono text-zinc-500 hover:text-amber-400 transition-colors duration-200"
-                >
-                  <Mail className="w-4 h-4" />
-                  Email
-                </a>
-              </motion.div>
-            </motion.div>
-
-            {/* Right: terminal + telemetry */}
-            <motion.div
-              variants={shouldReduce ? fadeIn : slideInRight}
-              initial="hidden"
-              animate="visible"
-              className="flex flex-col gap-4"
-            >
-              <MiniTerminal />
-              <TelemetryPanel />
-            </motion.div>
-          </div>
-        </div>
-      </section>
-
-      {/* ── METRICS SHOWCASE ─────────────────────────────────────────────── */}
-      <section id="metrics" className="relative z-10 py-16 px-4 sm:px-6 lg:px-8 border-y border-zinc-800/50">
-        <div className="max-w-7xl mx-auto">
-          <motion.div
-            variants={staggerContainer}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-80px" }}
-            className="grid grid-cols-2 lg:grid-cols-4 gap-6"
-          >
-            {METRICS_SHOWCASE.map((m) => (
-              <motion.div
-                key={m.label}
-                variants={scaleIn}
-                whileHover={{ scale: 1.03, y: -4 }}
-                className="flex flex-col items-center text-center gap-2 p-6 rounded-2xl border border-zinc-800 bg-zinc-900/40 hover:border-emerald-500/30 hover:bg-emerald-500/5 transition-all duration-300 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_8px_24px_-8px_rgba(0,0,0,0.2)]"
-              >
-                <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center mb-1">
-                  <IconFor name={m.icon} className="w-5 h-5 text-emerald-400" />
-                </div>
-                <div className="text-3xl font-black font-mono text-emerald-400 tracking-tight">{m.value}</div>
-                <div className="text-xs font-mono text-zinc-500 tracking-wider uppercase">{m.label}</div>
-              </motion.div>
-            ))}
-          </motion.div>
-        </div>
-      </section>
-
-      {/* ── EXPERTISE PILLARS ────────────────────────────────────────────── */}
-      <section id="expertise" className="relative z-10 py-24 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto">
-          {/* Section header */}
-          <motion.div
-            variants={fadeInUp}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-80px" }}
-            className="mb-14"
-          >
-            <div className="text-[10px] font-mono text-emerald-400 tracking-widest uppercase mb-3">
-              Core Competencies
-            </div>
-            <h2 className="text-4xl sm:text-5xl font-black tracking-tight text-balance">
-              Six Pillars of
-              <span className="bg-gradient-to-r from-emerald-400 to-cyan-400 bg-clip-text text-transparent"> Quality Engineering</span>
-            </h2>
-            <p className="mt-4 text-zinc-400 max-w-2xl leading-relaxed text-pretty">
-              A full-spectrum quality engineering practice spanning automation, performance, security, chaos, API contracts, and DevOps integration.
-            </p>
-          </motion.div>
-
-          {/* Bento grid — asymmetric */}
-          <motion.div
-            variants={cardStagger}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-60px" }}
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"
-          >
-            {EXPERTISE_PILLARS.map((pillar, i) => (
-              <motion.div
-                key={pillar.label}
-                variants={fadeInUp}
-                whileHover={{ scale: 1.02, y: -4 }}
-                className={`relative rounded-2xl border ${accentBorder(pillar.accent)} bg-zinc-900/50 p-6 flex flex-col gap-4 overflow-hidden transition-all duration-300 ${accentGlow(pillar.accent)} hover:${accentBg(pillar.accent)} ${i === 0 ? "lg:col-span-2" : ""}`}
-              >
-                {/* Glow corner */}
-                <div className={`absolute top-0 right-0 w-32 h-32 rounded-full blur-3xl opacity-10 ${accentBg(pillar.accent)}`} />
-
-                <div className="flex items-start justify-between">
-                  <div className={`w-10 h-10 rounded-xl ${accentBg(pillar.accent)} border ${accentBorder(pillar.accent)} flex items-center justify-center`}>
-                    <IconFor name={pillar.icon} className={`w-5 h-5 ${accentText(pillar.accent)}`} />
-                  </div>
-                  <div className="text-right">
-                    <div className={`text-2xl font-black font-mono ${accentText(pillar.accent)}`}>{pillar.stat}</div>
-                    <div className="text-[9px] font-mono text-zinc-600 tracking-widest uppercase">{pillar.statLabel}</div>
-                  </div>
-                </div>
-
-                <div>
-                  <h3 className="text-base font-bold text-zinc-100 mb-1.5">{pillar.label}</h3>
-                  <p className="text-sm text-zinc-400 leading-relaxed">{pillar.desc}</p>
-                </div>
-              </motion.div>
-            ))}
-          </motion.div>
-        </div>
-      </section>
-
-      {/* ── TECH STACK ───────────────────────────────────────────────────── */}
-      <section id="stack" className="relative z-10 py-24 px-4 sm:px-6 lg:px-8 bg-zinc-950/40">
-        <div className="max-w-7xl mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
-            {/* Left: header */}
-            <motion.div
-              variants={slideInLeft}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, margin: "-80px" }}
-            >
-              <div className="text-[10px] font-mono text-cyan-400 tracking-widest uppercase mb-3">
-                Technology Arsenal
-              </div>
-              <h2 className="text-4xl sm:text-5xl font-black tracking-tight text-balance mb-6">
-                Tools That
-                <span className="bg-gradient-to-r from-cyan-400 to-emerald-400 bg-clip-text text-transparent"> Ship Quality</span>
-              </h2>
-              <p className="text-zinc-400 leading-relaxed text-pretty mb-8">
-                A battle-tested toolkit spanning automation frameworks, performance engines, security scanners, and DevOps orchestration. Each tool chosen for measurable impact on defect escape rate and deployment confidence.
+              </h1>
+              <p className="mt-3 text-lg sm:text-xl text-zinc-300 font-medium">
+                {CANDIDATE_TITLE}
               </p>
-
-              {/* Category legend */}
-              <div className="flex flex-wrap gap-2">
-                {["Automation", "Performance", "API", "Language", "DevOps", "Security"].map((cat) => (
-                  <span
-                    key={cat}
-                    className="text-[10px] font-mono px-2.5 py-1 rounded-full border border-zinc-800 bg-zinc-900 text-zinc-500"
-                  >
-                    {cat}
-                  </span>
-                ))}
-              </div>
-            </motion.div>
-
-            {/* Right: skill bars */}
-            <motion.div
-              variants={staggerContainer}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, margin: "-60px" }}
-              className="flex flex-col gap-3"
-            >
-              {TECH_STACK.map((skill) => (
-                <motion.div key={skill.name} variants={fadeInUp} className="flex flex-col gap-1.5">
-                  <div className="flex items-center justify-between text-xs font-mono">
-                    <span className="text-zinc-300">{skill.name}</span>
-                    <div className="flex items-center gap-2">
-                      <span className="text-[9px] text-zinc-600 uppercase tracking-wider">{skill.category}</span>
-                      <span className="text-emerald-400">{skill.level}%</span>
-                    </div>
-                  </div>
-                  <div className="h-1.5 rounded-full bg-zinc-800 overflow-hidden">
-                    <motion.div
-                      className="h-full rounded-full bg-gradient-to-r from-emerald-500 to-cyan-500"
-                      initial={{ width: 0 }}
-                      whileInView={{ width: `${skill.level}%` }}
-                      viewport={{ once: true }}
-                      transition={{ duration: 0.8, ease: "easeOut", delay: 0.1 }}
-                    />
-                  </div>
-                </motion.div>
-              ))}
-            </motion.div>
-          </div>
-        </div>
-      </section>
-
-      {/* ── EXPERIENCE TIMELINE ──────────────────────────────────────────── */}
-      <section id="experience" className="relative z-10 py-24 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto">
-          <motion.div
-            variants={fadeInUp}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-80px" }}
-            className="mb-14"
-          >
-            <div className="text-[10px] font-mono text-amber-400 tracking-widest uppercase mb-3">
-              Career Timeline
+              <p className="mt-1 text-sm text-zinc-500 font-mono">
+                {CANDIDATE_COMPANY} &middot; Lahore, Pakistan
+              </p>
             </div>
-            <h2 className="text-4xl sm:text-5xl font-black tracking-tight text-balance">
-              Engineering
-              <span className="bg-gradient-to-r from-amber-400 to-orange-400 bg-clip-text text-transparent"> Experience</span>
-            </h2>
-          </motion.div>
 
-          <div className="relative">
-            {/* Timeline line */}
-            <div className="absolute left-6 top-0 bottom-0 w-px bg-gradient-to-b from-emerald-500/40 via-cyan-500/20 to-transparent hidden sm:block" />
-
-            <div className="flex flex-col gap-10">
-              {EXPERIENCE_TIMELINE.map((exp, i) => (
-                <motion.div
-                  key={exp.company}
-                  variants={slideInLeft}
-                  initial="hidden"
-                  whileInView="visible"
-                  viewport={{ once: true, margin: "-60px" }}
-                  className="relative sm:pl-16"
-                >
-                  {/* Timeline dot */}
-                  <div className={`absolute left-4 top-6 w-4 h-4 rounded-full border-2 ${i === 0 ? "border-emerald-400 bg-emerald-400/20" : "border-cyan-400 bg-cyan-400/20"} hidden sm:block -translate-x-1/2`} />
-
-                  <div className={`rounded-2xl border ${accentBorder(exp.accent)} bg-zinc-900/50 p-7 hover:${accentBg(exp.accent)} transition-all duration-300`}>
-                    <div className="flex flex-wrap items-start justify-between gap-4 mb-5">
-                      <div>
-                        <h3 className="text-xl font-bold text-zinc-100">{exp.role}</h3>
-                        <div className={`text-sm font-mono ${accentText(exp.accent)} mt-0.5`}>{exp.company}</div>
-                      </div>
-                      <div className="text-right">
-                        <div className="text-xs font-mono text-zinc-500">{exp.period}</div>
-                        <div className="text-xs font-mono text-zinc-600">{exp.location}</div>
-                      </div>
-                    </div>
-
-                    <ul className="flex flex-col gap-2.5">
-                      {exp.highlights.map((h, j) => (
-                        <li key={j} className="flex items-start gap-3 text-sm text-zinc-400 leading-relaxed">
-                          <ChevronRight className={`w-4 h-4 mt-0.5 flex-shrink-0 ${accentText(exp.accent)}`} />
-                          {h}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </motion.div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ── PAGES PREVIEW ────────────────────────────────────────────────── */}
-      <section id="pages" className="relative z-10 py-24 px-4 sm:px-6 lg:px-8 bg-zinc-950/40">
-        <div className="max-w-7xl mx-auto">
-          <motion.div
-            variants={fadeInUp}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-80px" }}
-            className="mb-14 text-center"
-          >
-            <div className="text-[10px] font-mono text-violet-400 tracking-widest uppercase mb-3">
-              Command Center Modules
-            </div>
-            <h2 className="text-4xl sm:text-5xl font-black tracking-tight text-balance">
-              Explore the
-              <span className="bg-gradient-to-r from-violet-400 to-cyan-400 bg-clip-text text-transparent"> Full Suite</span>
-            </h2>
-            <p className="mt-4 text-zinc-400 max-w-xl mx-auto leading-relaxed text-pretty">
-              Three specialized command modules — each a deep-dive into a distinct dimension of quality engineering practice.
+            {/* Summary */}
+            <p className="text-zinc-400 leading-relaxed max-w-xl">
+              SQA Engineer skilled in modern testing techniques across the entire SDLC. Experienced
+              in functional, regression, usability, compatibility, exploratory, and performance
+              testing using Postman, JMeter, and Playwright.
             </p>
-          </motion.div>
 
-          <motion.div
-            variants={staggerContainer}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-60px" }}
-            className="grid grid-cols-1 md:grid-cols-3 gap-6"
-          >
-            {PAGES_PREVIEW.map((page) => (
-              <motion.div key={page.href} variants={scaleIn} whileHover={{ scale: 1.02, y: -6 }}>
-                <Link
-                  href={page.href}
-                  className={`group flex flex-col gap-5 p-7 rounded-2xl border ${accentBorder(page.accent)} bg-zinc-900/50 hover:${accentBg(page.accent)} ${accentGlow(page.accent)} transition-all duration-300 h-full`}
-                >
-                  <div className="flex items-start justify-between">
-                    <div className={`w-11 h-11 rounded-xl ${accentBg(page.accent)} border ${accentBorder(page.accent)} flex items-center justify-center`}>
-                      <IconFor name={page.icon} className={`w-5 h-5 ${accentText(page.accent)}`} />
-                    </div>
-                    <span className={`text-[9px] font-mono tracking-widest px-2 py-1 rounded-full border ${accentBorder(page.accent)} ${accentText(page.accent)} ${accentBg(page.accent)}`}>
-                      {page.badge}
-                    </span>
-                  </div>
-
-                  <div>
-                    <h3 className="text-lg font-bold text-zinc-100 mb-2 group-hover:text-white transition-colors">{page.title}</h3>
-                    <p className="text-sm text-zinc-400 leading-relaxed">{page.desc}</p>
-                  </div>
-
-                  <div className={`flex items-center gap-1.5 text-xs font-mono ${accentText(page.accent)} mt-auto`}>
-                    Enter Module
-                    <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform duration-200" />
-                  </div>
-                </Link>
-              </motion.div>
-            ))}
-          </motion.div>
-        </div>
-      </section>
-
-      {/* ── CTA ──────────────────────────────────────────────────────────── */}
-      <section id="contact" className="relative z-10 py-28 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-4xl mx-auto text-center">
-          {/* Glow behind CTA */}
-          <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-            <div className="w-[600px] h-[300px] bg-emerald-500/6 rounded-full blur-[80px]" />
-          </div>
-
-          <motion.div
-            variants={staggerContainer}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-80px" }}
-            className="relative"
-          >
-            <motion.div variants={fadeInUp}>
-              <span className="inline-flex items-center gap-2 text-[11px] font-mono tracking-widest text-emerald-400 uppercase border border-emerald-500/30 bg-emerald-500/8 px-3 py-1.5 rounded-full mb-6">
-                <Star className="w-3 h-3" />
-                Open to Opportunities
-              </span>
-            </motion.div>
-
-            <motion.h2
-              variants={fadeInUp}
-              className="text-5xl sm:text-6xl font-black tracking-tight text-balance mb-6"
-            >
-              Ready to Ship
-              <span className="bg-gradient-to-r from-emerald-400 via-cyan-400 to-emerald-300 bg-clip-text text-transparent"> Zero-Defect</span>
-              <br />
-              Software?
-            </motion.h2>
-
-            <motion.p
-              variants={fadeInUp}
-              className="text-lg text-zinc-400 leading-relaxed max-w-2xl mx-auto mb-10 text-pretty"
-            >
-              Whether you need a full QA strategy overhaul, a high-throughput automation suite, or chaos engineering gates that protect your production SLAs — let's build it together.
-            </motion.p>
-
-            <motion.div variants={fadeInUp} className="flex flex-wrap items-center justify-center gap-4">
+            {/* Contact links */}
+            <div className="flex flex-wrap gap-3">
               <a
                 href={`mailto:${CANDIDATE_EMAIL}`}
-                className="group inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-bold text-sm transition-all duration-200 shadow-[0_0_24px_rgba(16,185,129,0.35)] hover:shadow-[0_0_40px_rgba(16,185,129,0.55)]"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-zinc-700/60 bg-zinc-900/60 text-zinc-300 hover:text-emerald-400 hover:border-emerald-500/40 transition-all duration-200 text-sm"
               >
                 <Mail className="w-4 h-4" />
-                Get in Touch
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-200" />
+                <span>{CANDIDATE_EMAIL}</span>
+              </a>
+              <a
+                href="tel:+923007228384"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-zinc-700/60 bg-zinc-900/60 text-zinc-300 hover:text-cyan-400 hover:border-cyan-500/40 transition-all duration-200 text-sm"
+              >
+                <Phone className="w-4 h-4" />
+                <span>(+92) 300-7228384</span>
               </a>
               <a
                 href={CANDIDATE_LINKEDIN}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl border border-zinc-700 hover:border-cyan-500/50 bg-zinc-900/60 hover:bg-cyan-500/8 text-zinc-300 hover:text-cyan-300 font-bold text-sm transition-all duration-200"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-zinc-700/60 bg-zinc-900/60 text-zinc-300 hover:text-sky-400 hover:border-sky-500/40 transition-all duration-200 text-sm"
               >
                 <Linkedin className="w-4 h-4" />
-                Connect on LinkedIn
+                <span>LinkedIn</span>
               </a>
-            </motion.div>
+            </div>
 
-            {/* Bottom meta */}
-            <motion.div
-              variants={fadeIn}
-              className="mt-14 pt-8 border-t border-zinc-800/60 flex flex-wrap items-center justify-center gap-6 text-xs font-mono text-zinc-600"
-            >
-              <span className="flex items-center gap-1.5">
-                <Eye className="w-3.5 h-3.5" />
-                Available for full-time roles
+            {/* CTA buttons */}
+            <div className="flex flex-wrap gap-3 pt-2">
+              <Link
+                href="/automation"
+                className="inline-flex items-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-black font-semibold px-6 py-3 rounded-lg transition-all duration-200 text-sm shadow-lg shadow-emerald-500/20"
+              >
+                <Terminal className="w-4 h-4" />
+                Automation Suite
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+              <Link
+                href="/pipeline"
+                className="inline-flex items-center gap-2 border border-zinc-700 hover:border-emerald-500/50 px-6 py-3 rounded-lg text-zinc-300 hover:text-white transition-all duration-200 text-sm"
+              >
+                <GitBranch className="w-4 h-4" />
+                Pipeline Gate
+              </Link>
+              <Link
+                href="/methodology"
+                className="inline-flex items-center gap-2 border border-zinc-700 hover:border-cyan-500/50 px-6 py-3 rounded-lg text-zinc-300 hover:text-white transition-all duration-200 text-sm"
+              >
+                <Shield className="w-4 h-4" />
+                Methodology
+              </Link>
+            </div>
+          </motion.div>
+
+          {/* Right: live metrics */}
+          <motion.div variants={slideInRight} className="space-y-4">
+            <div className="flex items-center justify-between mb-2">
+              <span className="text-xs font-mono text-zinc-500 uppercase tracking-widest">Live System Telemetry</span>
+              <span className="flex items-center gap-1.5 text-xs text-emerald-400 font-mono">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                STREAMING
               </span>
-              <span className="flex items-center gap-1.5">
-                <Search className="w-3.5 h-3.5" />
-                Remote or Lahore, Pakistan
-              </span>
-              <span className="flex items-center gap-1.5">
-                <Settings className="w-3.5 h-3.5" />
-                SQA · SDET · QE Lead
-              </span>
-            </motion.div>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <MetricCard
+                label="System Health"
+                value={systemHealth}
+                unit="%"
+                sparkData={healthHistory}
+                color="#10b981"
+                sub="All systems nominal"
+              />
+              <MetricCard
+                label="P99 Latency"
+                value={p99Latency}
+                unit="ms"
+                sparkData={latencyHistory}
+                color="#f59e0b"
+                sub="API gateway avg"
+              />
+              <MetricCard
+                label="Throughput"
+                value={throughputRps}
+                unit=" RPS"
+                sparkData={rpsHistory}
+                color="#06b6d4"
+                sub="Simulated Poisson load"
+              />
+              <div className="rounded-xl border border-zinc-800/60 bg-zinc-900/50 backdrop-blur-sm p-4 flex flex-col gap-2 hover:border-zinc-700/60 transition-colors duration-200">
+                <span className="text-xs font-mono text-zinc-500 uppercase tracking-widest">Test Results</span>
+                <div className="flex items-center gap-4 mt-1">
+                  <div className="flex items-center gap-1.5">
+                    <CheckCircle className="w-4 h-4 text-emerald-400" />
+                    <span className="text-xl font-bold text-emerald-400 tabular-nums">{passedCount}</span>
+                    <span className="text-xs text-zinc-500">passed</span>
+                  </div>
+                  <div className="flex items-center gap-1.5">
+                    <AlertTriangle className="w-4 h-4 text-red-400" />
+                    <span className="text-xl font-bold text-red-400 tabular-nums">{failedCount}</span>
+                    <span className="text-xs text-zinc-500">failed</span>
+                  </div>
+                </div>
+                <span className="text-xs text-zinc-500">Flakiness Index: {flakinessIndex.toFixed(2)}%</span>
+              </div>
+            </div>
           </motion.div>
         </div>
-      </section>
-    </main>
+      </motion.section>
+
+      {/* Divider */}
+      <div className="h-px bg-gradient-to-r from-transparent via-zinc-800 to-transparent mb-20" />
+
+      {/* ── EXPERTISE PILLARS ─────────────────────────────────────────────── */}
+      <motion.section
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: "-80px" }}
+        variants={containerVariants}
+        className="mb-20"
+      >
+        <motion.div variants={fadeInUp} className="mb-10">
+          <span className="inline-block text-xs font-mono text-emerald-400 tracking-widest uppercase mb-3 px-3 py-1 rounded-full border border-emerald-500/20 bg-emerald-500/5">
+            Core Competencies
+          </span>
+          <h2 className="text-2xl sm:text-3xl font-bold text-zinc-100">
+            Expertise Pillars
+          </h2>
+          <p className="mt-2 text-zinc-400 max-w-xl">
+            A full-spectrum quality engineering skill set — from manual exploratory testing to
+            automated E2E pipelines and performance validation.
+          </p>
+        </motion.div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {EXPERTISE_PILLARS.map((pillar) => (
+            <motion.div
+              key={pillar.label}
+              variants={scaleIn}
+              whileHover={{ y: -4, scale: 1.02, transition: { type: "spring", stiffness: 100, damping: 15 } }}
+              className={`relative rounded-xl border p-6 bg-zinc-900/50 backdrop-blur-sm cursor-default transition-colors duration-200 hover:bg-zinc-900/80 ${ACCENT_BG[pillar.accent]}`}
+            >
+              {/* Stat badge */}
+              <div className="absolute top-4 right-4 text-right">
+                <div className={`text-sm font-bold font-mono ${ACCENT_TEXT[pillar.accent]}`}>{pillar.stat}</div>
+                <div className="text-[10px] text-zinc-500 font-mono">{pillar.statLabel}</div>
+              </div>
+
+              {/* Icon */}
+              <div className={`w-10 h-10 rounded-lg flex items-center justify-center mb-4 ${ACCENT_ICON[pillar.accent]}`}>
+                <PillarIcon name={pillar.icon} className="w-5 h-5" />
+              </div>
+
+              {/* Content */}
+              <h3 className="text-base font-semibold text-zinc-100 mb-2">{pillar.label}</h3>
+              <p className="text-sm text-zinc-400 leading-relaxed mt-2">{pillar.desc}</p>
+            </motion.div>
+          ))}
+        </div>
+      </motion.section>
+
+      {/* Divider */}
+      <div className="h-px bg-gradient-to-r from-transparent via-zinc-800 to-transparent mb-20" />
+
+      {/* ── VERIDAT PROJECT ───────────────────────────────────────────────── */}
+      <motion.section
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: "-80px" }}
+        variants={containerVariants}
+        className="mb-20"
+      >
+        <motion.div variants={fadeInUp} className="mb-8">
+          <span className="inline-block text-xs font-mono text-cyan-400 tracking-widest uppercase mb-3 px-3 py-1 rounded-full border border-cyan-500/20 bg-cyan-500/5">
+            Key Project
+          </span>
+          <h2 className="text-2xl sm:text-3xl font-bold text-zinc-100">
+            Veridat Data Marketplace
+          </h2>
+          <p className="mt-2 text-zinc-400 max-w-xl">
+            End-to-end quality assurance across Web, Desktop, and Admin Panel modules at DaticsAI.
+          </p>
+        </motion.div>
+
+        <motion.div
+          variants={fadeInUp}
+          className="rounded-xl border border-cyan-500/20 bg-zinc-900/50 backdrop-blur-sm p-6 sm:p-8"
+        >
+          <div className="flex flex-col sm:flex-row sm:items-center gap-4 mb-6">
+            <div className="flex-1">
+              <div className="flex items-center gap-3 mb-1">
+                <h3 className="text-lg font-semibold text-zinc-100">{VERIDAT_PROJECT.name}</h3>
+                <span className="text-xs font-mono px-2 py-0.5 rounded-full border border-cyan-500/30 bg-cyan-500/10 text-cyan-400">LIVE</span>
+              </div>
+              <a
+                href={VERIDAT_PROJECT.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-sm text-cyan-400 hover:text-cyan-300 font-mono transition-colors duration-200"
+              >
+                {VERIDAT_PROJECT.url}
+              </a>
+            </div>
+            <a
+              href={VERIDAT_PROJECT.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-cyan-500/30 bg-cyan-500/10 text-cyan-400 hover:bg-cyan-500/20 transition-all duration-200 text-sm font-medium"
+            >
+              <Eye className="w-4 h-4" />
+              View Project
+            </a>
+          </div>
+
+          <div className="grid sm:grid-cols-2 gap-3">
+            {VERIDAT_PROJECT.highlights.map((h, i) => (
+              <div key={i} className="flex items-start gap-3">
+                <CheckCircle className="w-4 h-4 text-emerald-400 mt-0.5 shrink-0" />
+                <span className="text-sm text-zinc-300 leading-relaxed">{h}</span>
+              </div>
+            ))}
+          </div>
+        </motion.div>
+      </motion.section>
+
+      {/* Divider */}
+      <div className="h-px bg-gradient-to-r from-transparent via-zinc-800 to-transparent mb-20" />
+
+      {/* ── EXPERIENCE TIMELINE ───────────────────────────────────────────── */}
+      <motion.section
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: "-80px" }}
+        variants={containerVariants}
+        className="mb-20"
+      >
+        <motion.div variants={fadeInUp} className="mb-10">
+          <span className="inline-block text-xs font-mono text-amber-400 tracking-widest uppercase mb-3 px-3 py-1 rounded-full border border-amber-500/20 bg-amber-500/5">
+            Career History
+          </span>
+          <h2 className="text-2xl sm:text-3xl font-bold text-zinc-100">
+            Experience
+          </h2>
+        </motion.div>
+
+        <div className="space-y-4">
+          {EXPERIENCE_TIMELINE.map((exp, idx) => (
+            <motion.div
+              key={`${exp.company}-${idx}`}
+              variants={fadeInUp}
+              className={`rounded-xl border p-6 bg-zinc-900/50 backdrop-blur-sm hover:bg-zinc-900/80 transition-colors duration-200 ${ACCENT_BG[exp.accent]}`}
+            >
+              <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 mb-4">
+                <div>
+                  <h3 className="text-base font-semibold text-zinc-100">{exp.role}</h3>
+                  <div className="flex items-center gap-2 mt-1">
+                    <span className={`text-sm font-medium ${ACCENT_TEXT[exp.accent]}`}>{exp.company}</span>
+                    <span className="text-zinc-600">·</span>
+                    <span className="text-sm text-zinc-500">{exp.location}</span>
+                  </div>
+                </div>
+                <span className={`inline-flex items-center gap-1.5 text-xs font-mono px-3 py-1 rounded-full border ${ACCENT_BG[exp.accent]} ${ACCENT_TEXT[exp.accent]} shrink-0`}>
+                  <Clock className="w-3 h-3" />
+                  {exp.period}
+                </span>
+              </div>
+              <ul className="space-y-2">
+                {exp.highlights.map((h, hi) => (
+                  <li key={hi} className="flex items-start gap-3">
+                    <ChevronRight className={`w-4 h-4 mt-0.5 shrink-0 ${ACCENT_TEXT[exp.accent]}`} />
+                    <span className="text-sm text-zinc-400 leading-relaxed">{h}</span>
+                  </li>
+                ))}
+              </ul>
+            </motion.div>
+          ))}
+        </div>
+      </motion.section>
+
+      {/* Divider */}
+      <div className="h-px bg-gradient-to-r from-transparent via-zinc-800 to-transparent mb-20" />
+
+      {/* ── TECH STACK ────────────────────────────────────────────────────── */}
+      <motion.section
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: "-80px" }}
+        variants={containerVariants}
+        className="mb-20"
+      >
+        <motion.div variants={fadeInUp} className="mb-10">
+          <span className="inline-block text-xs font-mono text-violet-400 tracking-widest uppercase mb-3 px-3 py-1 rounded-full border border-violet-500/20 bg-violet-500/5">
+            Tools &amp; Technologies
+          </span>
+          <h2 className="text-2xl sm:text-3xl font-bold text-zinc-100">
+            Tech Stack
+          </h2>
+          <p className="mt-2 text-zinc-400 max-w-xl">
+            Proficiency levels based on hands-on project experience across the SDLC.
+          </p>
+        </motion.div>
+
+        <div className="grid sm:grid-cols-2 gap-3">
+          {TECH_STACK.map((skill) => (
+            <motion.div
+              key={skill.name}
+              variants={fadeInUp}
+              className="rounded-xl border border-zinc-800/60 bg-zinc-900/50 backdrop-blur-sm p-4 hover:border-zinc-700/60 transition-colors duration-200"
+            >
+              <div className="flex items-center justify-between mb-2">
+                <div className="flex items-center gap-2">
+                  <span className="text-sm font-medium text-zinc-200">{skill.name}</span>
+                  <span className={`text-[10px] font-mono px-2 py-0.5 rounded-full border ${CATEGORY_BADGE[skill.category] ?? "bg-zinc-800 text-zinc-400 border-zinc-700"}`}>
+                    {skill.category}
+                  </span>
+                </div>
+                <span className="text-sm font-mono text-zinc-400">{skill.level}%</span>
+              </div>
+              <div className="h-1.5 rounded-full bg-zinc-800 overflow-hidden">
+                <motion.div
+                  className={`h-full rounded-full ${ACCENT_BAR[skill.category] ?? "bg-zinc-500"}`}
+                  initial={{ width: 0 }}
+                  whileInView={{ width: `${skill.level}%` }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.8, ease: "easeOut", delay: 0.1 }}
+                />
+              </div>
+            </motion.div>
+          ))}
+        </div>
+      </motion.section>
+
+      {/* Divider */}
+      <div className="h-px bg-gradient-to-r from-transparent via-zinc-800 to-transparent mb-20" />
+
+      {/* ── EDUCATION & AWARDS ────────────────────────────────────────────── */}
+      <motion.section
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: "-80px" }}
+        variants={containerVariants}
+        className="mb-20"
+      >
+        <motion.div variants={fadeInUp} className="mb-10">
+          <span className="inline-block text-xs font-mono text-rose-400 tracking-widest uppercase mb-3 px-3 py-1 rounded-full border border-rose-500/20 bg-rose-500/5">
+            Background
+          </span>
+          <h2 className="text-2xl sm:text-3xl font-bold text-zinc-100">
+            Education &amp; Awards
+          </h2>
+        </motion.div>
+
+        <div className="grid sm:grid-cols-2 gap-4">
+          {/* Education */}
+          <motion.div
+            variants={slideInLeft}
+            className="rounded-xl border border-zinc-800/60 bg-zinc-900/50 backdrop-blur-sm p-6"
+          >
+            <div className="flex items-center gap-3 mb-4">
+              <div className="w-10 h-10 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
+                <Star className="w-5 h-5" />
+              </div>
+              <div>
+                <h3 className="text-sm font-semibold text-zinc-100">BS Software Engineering</h3>
+                <p className="text-xs text-zinc-500">COMSATS University Islamabad</p>
+              </div>
+            </div>
+            <div className="space-y-2">
+              <div className="flex items-center gap-2 text-sm text-zinc-400">
+                <Clock className="w-3.5 h-3.5 text-zinc-600" />
+                Feb 2021 – Mar 2025
+              </div>
+              <div className="flex items-center gap-2 text-sm text-zinc-400">
+                <MapPin className="w-3.5 h-3.5 text-zinc-600" />
+                Islamabad, Pakistan
+              </div>
+            </div>
+          </motion.div>
+
+          {/* Awards */}
+          <motion.div
+            variants={slideInRight}
+            className="rounded-xl border border-zinc-800/60 bg-zinc-900/50 backdrop-blur-sm p-6 space-y-4"
+          >
+            <h3 className="text-sm font-semibold text-zinc-100 mb-2">Awards &amp; Activities</h3>
+            {[
+              {
+                title: "Junior Vice President",
+                org: "Skill Development Society, CUI",
+                detail: "Organized E-commerce & Financial Literacy Session (Oct 2023)",
+                color: "emerald",
+              },
+              {
+                title: "Joint Secretary",
+                org: "CUI Sports Society",
+                detail: "Organized university sports events",
+                color: "cyan",
+              },
+              {
+                title: "English Works Program",
+                org: "U.S. Embassy, Pakistan",
+                detail: "6-Month intensive English language course",
+                color: "amber",
+              },
+            ].map((award) => (
+              <div key={award.title} className="flex items-start gap-3">
+                <div className={`w-2 h-2 rounded-full mt-1.5 shrink-0 ${ACCENT_BAR["Automation"].replace("bg-emerald-500", `bg-${award.color}-500`)}`}
+                  style={{ backgroundColor: award.color === "emerald" ? "#10b981" : award.color === "cyan" ? "#06b6d4" : "#f59e0b" }}
+                />
+                <div>
+                  <p className="text-sm font-medium text-zinc-200">{award.title}</p>
+                  <p className="text-xs text-zinc-500">{award.org}</p>
+                  <p className="text-xs text-zinc-600 mt-0.5">{award.detail}</p>
+                </div>
+              </div>
+            ))}
+          </motion.div>
+        </div>
+      </motion.section>
+
+      {/* Divider */}
+      <div className="h-px bg-gradient-to-r from-transparent via-zinc-800 to-transparent mb-20" />
+
+      {/* ── CTA FOOTER ────────────────────────────────────────────────────── */}
+      <motion.section
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: "-80px" }}
+        variants={fadeInUp}
+        className="mb-24 text-center"
+      >
+        <div className="rounded-2xl border border-emerald-500/20 bg-gradient-to-br from-emerald-500/5 via-zinc-900/50 to-cyan-500/5 backdrop-blur-sm p-10 sm:p-14">
+          <span className="inline-block text-xs font-mono text-emerald-400 tracking-widest uppercase mb-4 px-3 py-1 rounded-full border border-emerald-500/20 bg-emerald-500/5">
+            Explore the Command Center
+          </span>
+          <h2 className="text-2xl sm:text-3xl font-bold text-zinc-100 mb-4">
+            Dive Deeper into the QE Stack
+          </h2>
+          <p className="text-zinc-400 max-w-lg mx-auto mb-8 leading-relaxed">
+            Explore the live automation suite, chaos engineering pipeline, and deep-tech testing
+            methodology — all powered by real tooling and CV-accurate data.
+          </p>
+          <div className="flex flex-wrap justify-center gap-3">
+            <Link
+              href="/automation"
+              className="inline-flex items-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-black font-semibold px-6 py-3 rounded-lg transition-all duration-200 text-sm shadow-lg shadow-emerald-500/20"
+            >
+              <Terminal className="w-4 h-4" />
+              Automation Suite
+            </Link>
+            <Link
+              href="/pipeline"
+              className="inline-flex items-center gap-2 border border-zinc-700 hover:border-emerald-500/50 px-6 py-3 rounded-lg text-zinc-300 hover:text-white transition-all duration-200 text-sm"
+            >
+              <GitBranch className="w-4 h-4" />
+              Pipeline Gate
+            </Link>
+            <Link
+              href="/methodology"
+              className="inline-flex items-center gap-2 border border-zinc-700 hover:border-cyan-500/50 px-6 py-3 rounded-lg text-zinc-300 hover:text-white transition-all duration-200 text-sm"
+            >
+              <Shield className="w-4 h-4" />
+              Methodology
+            </Link>
+          </div>
+        </div>
+      </motion.section>
+    </div>
   );
 }

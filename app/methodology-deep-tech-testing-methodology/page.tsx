@@ -10,7 +10,7 @@ import {
   slideInLeft,
   slideInRight,
 } from "@/lib/motion";
-import { Shield, Zap, Activity, GitBranch, Search, AlertTriangle, CheckCircle, Clock, BarChart2, Target, TrendingUp, ChevronRight, Terminal, Lock, FileCode, ArrowRight, Check } from 'lucide-react';
+import { Shield, Zap, Activity, GitBranch, Search, AlertTriangle, CheckCircle, Clock, BarChart2, Target, TrendingUp, ChevronRight, Terminal, Lock, FileCode, ArrowRight, Check, FlaskConical, Layers, BookOpen, Cpu } from 'lucide-react';
 import { CANDIDATE_NAME, CANDIDATE_TITLE, CANDIDATE_COMPANY } from "@/lib/data";
 
 // ─── Inline mock data ────────────────────────────────────────────────────────
@@ -36,6 +36,12 @@ const pillars = [
       "Bug reports with clear reproduction steps, expected vs actual results",
     ],
     accent: "#10b981",
+    borderColor: "border-emerald-500",
+    iconBg: "bg-emerald-500/20",
+    iconColor: "text-emerald-400",
+    tagColor: "text-emerald-400",
+    metricValue: "text-emerald-400",
+    chevronColor: "text-emerald-400",
   },
   {
     id: "risk-based",
@@ -57,6 +63,12 @@ const pillars = [
       "Admin-side validation and onboarding verification status checks",
     ],
     accent: "#06b6d4",
+    borderColor: "border-cyan-500",
+    iconBg: "bg-cyan-500/20",
+    iconColor: "text-cyan-400",
+    tagColor: "text-cyan-400",
+    metricValue: "text-cyan-400",
+    chevronColor: "text-cyan-400",
   },
   {
     id: "resilience",
@@ -78,714 +90,580 @@ const pillars = [
       "Download integrity checks and platform compatibility across OS",
     ],
     accent: "#f59e0b",
+    borderColor: "border-amber-500",
+    iconBg: "bg-amber-500/20",
+    iconColor: "text-amber-400",
+    tagColor: "text-amber-400",
+    metricValue: "text-amber-400",
+    chevronColor: "text-amber-400",
   },
   {
     id: "regression",
     icon: Activity,
     color: "violet",
-    title: "Continuous Quality & Regression",
-    tagline: "Automate regression coverage for reliable releases",
+    title: "Regression & Compatibility Testing",
+    tagline: "Ensure stability across platforms and releases",
     description:
-      "Maintaining release confidence through structured regression testing and Playwright automation. Rao implemented E2E test automation at DaticsAI targeting critical user flows, regression coverage, and UI validation — reducing manual regression effort and catching regressions before they reach production.",
+      "Systematic regression testing ensures that new changes don't break existing functionality. Rao conducted desktop testing across macOS, Linux, and Windows, and executed web and mobile regression suites to validate cross-platform compatibility on the Veridat platform.",
     metrics: [
-      { label: "Automation Tool", value: "Playwright", delta: "E2E coverage" },
-      { label: "Regression Type", value: "Functional + UI", delta: "Critical flows" },
-      { label: "Platform Coverage", value: "Web + Desktop", delta: "macOS, Linux, Win" },
+      { label: "OS Platforms", value: "3", delta: "macOS, Linux, Win" },
+      { label: "Regression Cycles", value: "Per Sprint", delta: "Agile cadence" },
+      { label: "Mobile Testing", value: "Web + App", delta: "Functional & UI" },
     ],
     practices: [
-      "Playwright E2E automation for critical user flows and regression suites",
-      "UI validation across web and desktop application modules",
-      "Manual regression testing for functional and usability scenarios",
-      "Cross-platform compatibility testing on macOS, Linux, and Windows",
+      "Desktop testing across macOS, Linux, and Windows environments",
+      "Web and mobile regression suites per sprint release cycle",
+      "UI and usability validation across screen sizes and browsers",
+      "Compatibility checks for cloud import connectors and file types",
     ],
     accent: "#8b5cf6",
+    borderColor: "border-violet-500",
+    iconBg: "bg-violet-500/20",
+    iconColor: "text-violet-400",
+    tagColor: "text-violet-400",
+    metricValue: "text-violet-400",
+    chevronColor: "text-violet-400",
+  },
+  {
+    id: "performance",
+    icon: Zap,
+    color: "rose",
+    title: "Performance & Load Testing",
+    tagline: "Validate system behavior under stress",
+    description:
+      "Using JMeter to simulate realistic load scenarios and validate that the system meets performance SLAs. Performance testing on Veridat focused on large file upload throughput, API response times under concurrent users, and identifying bottlenecks before production releases.",
+    metrics: [
+      { label: "Tool", value: "JMeter", delta: "Load & stress" },
+      { label: "Focus Area", value: "API + Upload", delta: "Throughput" },
+      { label: "SLA Validation", value: "P99 Gates", delta: "Latency targets" },
+    ],
+    practices: [
+      "JMeter load tests simulating concurrent user scenarios",
+      "Large file upload throughput and API response time validation",
+      "Bottleneck identification and performance regression detection",
+      "P99 latency gate enforcement before production sign-off",
+    ],
+    accent: "#f43f5e",
+    borderColor: "border-rose-500",
+    iconBg: "bg-rose-500/20",
+    iconColor: "text-rose-400",
+    tagColor: "text-rose-400",
+    metricValue: "text-rose-400",
+    chevronColor: "text-rose-400",
+  },
+  {
+    id: "automation",
+    icon: Terminal,
+    color: "sky",
+    title: "E2E Test Automation (Playwright)",
+    tagline: "Automate critical flows for continuous regression coverage",
+    description:
+      "Implementing Playwright-based E2E automation for critical user flows on the Veridat platform. Automation covers authentication, file uploads, cloud imports, payment flows, real-time chat, and admin panel operations — providing fast, reliable regression coverage on every release.",
+    metrics: [
+      { label: "Framework", value: "Playwright", delta: "E2E automation" },
+      { label: "Coverage Scope", value: "Critical Flows", delta: "Auth, Pay, Upload" },
+      { label: "Regression Speed", value: "Fast", delta: "CI-integrated" },
+    ],
+    practices: [
+      "Playwright E2E automation for authentication and OTP flows",
+      "File upload, cloud import, and download integrity automation",
+      "Stripe payment and KYC onboarding automated regression",
+      "Real-time chat and transactional notification flow validation",
+    ],
+    accent: "#0ea5e9",
+    borderColor: "border-sky-500",
+    iconBg: "bg-sky-500/20",
+    iconColor: "text-sky-400",
+    tagColor: "text-sky-400",
+    metricValue: "text-sky-400",
+    chevronColor: "text-sky-400",
   },
 ];
 
-const mutationFormulaBreakdown = [
-  { symbol: "MS", meaning: "Mutation Score (%)" },
-  { symbol: "K", meaning: "Killed Mutants" },
-  { symbol: "D", meaning: "Total Detectable Mutants" },
-];
-
-const testingLayers = [
-  {
-    layer: "L1",
-    name: "Manual Testing",
-    tools: ["Functional", "Usability", "Exploratory", "Compatibility"],
-    color: "emerald",
-    coverage: "Web, Mobile, Desktop",
-  },
-  {
-    layer: "L2",
-    name: "API Testing",
-    tools: ["Postman", "Request/Response", "Data Integrity", "Error Handling"],
-    color: "cyan",
-    coverage: "REST APIs",
-  },
-  {
-    layer: "L3",
-    name: "E2E Automation",
-    tools: ["Playwright", "Critical Flows", "Regression", "UI Validation"],
-    color: "amber",
-    coverage: "Web + Desktop",
-  },
-  {
-    layer: "L4",
-    name: "Performance Testing",
-    tools: ["JMeter", "Load Testing", "Stress Testing", "Performance Metrics"],
-    color: "violet",
-    coverage: "API & Web",
-  },
-];
-
-const skillTags = [
-  { name: "Playwright", category: "Automation", color: "emerald", size: "lg" },
-  { name: "Postman", category: "API Testing", color: "cyan", size: "lg" },
-  { name: "JMeter", category: "Performance", color: "amber", size: "lg" },
-  { name: "ClickUp", category: "Issue Tracking", color: "violet", size: "md" },
-  { name: "Git", category: "Version Control", color: "orange", size: "md" },
-  { name: "HTML", category: "Frontend", color: "rose", size: "md" },
-  { name: "CSS", category: "Frontend", color: "pink", size: "md" },
-  { name: "JavaScript", category: "Language", color: "yellow", size: "md" },
-  { name: "MySQL", category: "Database", color: "blue", size: "md" },
-  { name: "MongoDB", category: "Database", color: "green", size: "sm" },
-  { name: "Agile/Scrum", category: "Methodology", color: "teal", size: "sm" },
-  { name: "SDLC", category: "Methodology", color: "indigo", size: "sm" },
-];
-
-const colorMap: Record<string, { border: string; text: string; bg: string; glow: string }> = {
-  emerald: {
-    border: "border-emerald-500/40",
-    text: "text-emerald-400",
-    bg: "bg-emerald-500/10",
-    glow: "shadow-emerald-500/20",
-  },
-  cyan: {
-    border: "border-cyan-500/40",
-    text: "text-cyan-400",
-    bg: "bg-cyan-500/10",
-    glow: "shadow-cyan-500/20",
-  },
-  amber: {
-    border: "border-amber-500/40",
-    text: "text-amber-400",
-    bg: "bg-amber-500/10",
-    glow: "shadow-amber-500/20",
-  },
-  violet: {
-    border: "border-violet-500/40",
-    text: "text-violet-400",
-    bg: "bg-violet-500/10",
-    glow: "shadow-violet-500/20",
-  },
-  orange: {
-    border: "border-orange-500/40",
-    text: "text-orange-400",
-    bg: "bg-orange-500/10",
-    glow: "shadow-orange-500/20",
-  },
-  rose: {
-    border: "border-rose-500/40",
-    text: "text-rose-400",
-    bg: "bg-rose-500/10",
-    glow: "shadow-rose-500/20",
-  },
-  pink: {
-    border: "border-pink-500/40",
-    text: "text-pink-400",
-    bg: "bg-pink-500/10",
-    glow: "shadow-pink-500/20",
-  },
-  yellow: {
-    border: "border-yellow-500/40",
-    text: "text-yellow-400",
-    bg: "bg-yellow-500/10",
-    glow: "shadow-yellow-500/20",
-  },
-  blue: {
-    border: "border-blue-500/40",
-    text: "text-blue-400",
-    bg: "bg-blue-500/10",
-    glow: "shadow-blue-500/20",
-  },
-  green: {
-    border: "border-green-500/40",
-    text: "text-green-400",
-    bg: "bg-green-500/10",
-    glow: "shadow-green-500/20",
-  },
-  teal: {
-    border: "border-teal-500/40",
-    text: "text-teal-400",
-    bg: "bg-teal-500/10",
-    glow: "shadow-teal-500/20",
-  },
-  indigo: {
-    border: "border-indigo-500/40",
-    text: "text-indigo-400",
-    bg: "bg-indigo-500/10",
-    glow: "shadow-indigo-500/20",
-  },
+const MUTATION_FORMULA = {
+  formula: "MS = (K ÷ D) × 100",
+  breakdown: [
+    { symbol: "MS", meaning: "Mutation Score (%)", color: "text-emerald-400" },
+    { symbol: "K", meaning: "Killed Mutants", color: "text-cyan-400" },
+    { symbol: "D", meaning: "Total Detectable Mutants", color: "text-amber-400" },
+  ],
+  example: { K: 87, D: 112, MS: 77.7 },
 };
 
-const layerColorMap: Record<string, { border: string; text: string; bg: string; badge: string }> = {
-  emerald: {
-    border: "border-emerald-500/30",
-    text: "text-emerald-400",
-    bg: "bg-emerald-500/5",
-    badge: "bg-emerald-500/20 text-emerald-300",
-  },
-  cyan: {
-    border: "border-cyan-500/30",
-    text: "text-cyan-400",
-    bg: "bg-cyan-500/5",
-    badge: "bg-cyan-500/20 text-cyan-300",
-  },
-  amber: {
-    border: "border-amber-500/30",
-    text: "text-amber-400",
-    bg: "bg-amber-500/5",
-    badge: "bg-amber-500/20 text-amber-300",
-  },
-  violet: {
-    border: "border-violet-500/30",
-    text: "text-violet-400",
-    bg: "bg-violet-500/5",
-    badge: "bg-violet-500/20 text-violet-300",
-  },
+const FRI_FORMULA = {
+  formula: "FRI = 0.024 × σ²",
+  breakdown: [
+    { symbol: "FRI", meaning: "Flakiness Regression Index", color: "text-emerald-400" },
+    { symbol: "σ²", meaning: "Pass-rate variance over N runs", color: "text-cyan-400" },
+    { symbol: "0.024", meaning: "Empirical sensitivity constant", color: "text-amber-400" },
+  ],
+  example: { sigma2: 3.8, FRI: 0.091 },
 };
 
-// ─── Page Component ───────────────────────────────────────────────────────────
+const TABS = [
+  { id: "pillars", label: "Testing Pillars", icon: Layers },
+  { id: "formulas", label: "Formulas & Math", icon: BarChart2 },
+  { id: "skills", label: "Skills & Tools", icon: Target },
+];
+
+const SKILLS_DATA = [
+  { name: "Manual Testing", level: 95, category: "Testing", color: "emerald" },
+  { name: "Functional Testing", level: 95, category: "Testing", color: "emerald" },
+  { name: "Regression Testing", level: 92, category: "Testing", color: "emerald" },
+  { name: "Exploratory Testing", level: 90, category: "Testing", color: "cyan" },
+  { name: "Usability Testing", level: 88, category: "Testing", color: "cyan" },
+  { name: "Compatibility Testing", level: 88, category: "Testing", color: "cyan" },
+  { name: "API Testing (Postman)", level: 93, category: "API", color: "amber" },
+  { name: "Performance Testing (JMeter)", level: 82, category: "Performance", color: "amber" },
+  { name: "Playwright E2E", level: 88, category: "Automation", color: "violet" },
+  { name: "Bug Reporting (Jira/ClickUp)", level: 92, category: "Methodology", color: "rose" },
+  { name: "SDLC", level: 90, category: "Methodology", color: "rose" },
+  { name: "Agile / Scrum", level: 88, category: "Methodology", color: "sky" },
+  { name: "Git Version Control", level: 85, category: "DevOps", color: "sky" },
+  { name: "HTML / CSS / JavaScript", level: 80, category: "Development", color: "violet" },
+  { name: "MySQL", level: 75, category: "Database", color: "amber" },
+  { name: "MongoDB", level: 72, category: "Database", color: "amber" },
+];
+
+const colorMap: Record<string, string> = {
+  emerald: "bg-emerald-500",
+  cyan: "bg-cyan-500",
+  amber: "bg-amber-500",
+  violet: "bg-violet-500",
+  rose: "bg-rose-500",
+  sky: "bg-sky-500",
+};
+
+const textColorMap: Record<string, string> = {
+  emerald: "text-emerald-400",
+  cyan: "text-cyan-400",
+  amber: "text-amber-400",
+  violet: "text-violet-400",
+  rose: "text-rose-400",
+  sky: "text-sky-400",
+};
+
+// ─── Component ────────────────────────────────────────────────────────────────
 
 export default function DeepTechMethodologyPage() {
-  const [activePillar, setActivePillar] = useState<string>("shift-left");
-  const [hoveredTag, setHoveredTag] = useState<string | null>(null);
-
-  const active = pillars.find((p) => p.id === activePillar) ?? pillars[0];
-  const ActiveIcon = active.icon;
+  const [activeTab, setActiveTab] = useState<"pillars" | "formulas" | "skills">("pillars");
 
   return (
-    <div className="min-h-screen bg-[#09090b] text-zinc-100">
-      {/* ── Hero ── */}
-      <section className="relative pt-28 pb-16 px-4 sm:px-6 lg:px-8 overflow-hidden">
-        {/* Background glows */}
-        <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute top-0 left-1/3 w-[500px] h-[500px] bg-emerald-500/5 rounded-full blur-3xl" />
-          <div className="absolute bottom-0 right-1/4 w-[400px] h-[400px] bg-cyan-500/5 rounded-full blur-3xl" />
-        </div>
+    <div className="min-h-screen">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-        <div className="max-w-7xl mx-auto relative z-10">
-          <motion.div
-            initial="hidden"
-            animate="visible"
-            variants={staggerContainer}
-            className="text-center mb-16"
-          >
-            {/* Badge */}
-            <motion.div variants={fadeInUp} className="inline-flex items-center gap-2 mb-6">
-              <div className="flex items-center gap-2 px-4 py-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 text-emerald-400 text-xs font-mono tracking-widest uppercase">
-                <Terminal className="w-3 h-3" />
-                Deep-Tech Testing Methodology
-              </div>
-            </motion.div>
-
-            <motion.h1
-              variants={fadeInUp}
-              className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight mb-6"
-            >
-              <span className="text-zinc-100">Testing</span>{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-cyan-400">
-                Methodology
-              </span>
-            </motion.h1>
-
-            <motion.p
-              variants={fadeInUp}
-              className="text-zinc-400 text-lg max-w-2xl mx-auto leading-relaxed"
-            >
-              The systematic quality engineering approach applied by{" "}
-              <span className="text-emerald-400 font-medium">{CANDIDATE_NAME}</span> at{" "}
-              <span className="text-cyan-400 font-medium">{CANDIDATE_COMPANY}</span> — grounded in
-              real-world testing experience across the full SDLC.
-            </motion.p>
+        {/* ── PAGE HEADER ─────────────────────────────────────────────────── */}
+        <motion.div
+          initial="hidden"
+          animate="visible"
+          variants={staggerContainer}
+          className="pt-28 pb-10"
+        >
+          <motion.div variants={fadeInUp} className="mb-3">
+            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-mono tracking-widest uppercase">
+              <BookOpen className="w-3 h-3" />
+              DEEP-TECH METHODOLOGY
+            </span>
           </motion.div>
 
-          {/* Stat bar */}
-          <motion.div
-            initial="hidden"
-            animate="visible"
-            variants={staggerContainer}
-            className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-16"
-          >
-            {[
-              { label: "Testing Types", value: "6+", color: "emerald" },
-              { label: "Tools Mastered", value: "12+", color: "cyan" },
-              { label: "Platform Coverage", value: "Web, Mobile, Desktop", color: "amber" },
-              { label: "Automation", value: "Playwright", color: "violet" },
-            ].map((stat) => (
-              <motion.div
-                key={stat.label}
-                variants={scaleIn}
-                className="relative p-4 rounded-xl border border-zinc-800/60 bg-zinc-900/40 backdrop-blur-sm text-center"
-              >
-                <div
-                  className={`text-xl font-bold font-mono mb-1 ${
-                    stat.color === "emerald"
-                      ? "text-emerald-400"
-                      : stat.color === "cyan"
-                      ? "text-cyan-400"
-                      : stat.color === "amber"
-                      ? "text-amber-400"
-                      : "text-violet-400"
-                  }`}
-                >
-                  {stat.value}
-                </div>
-                <div className="text-xs text-zinc-500 font-mono">{stat.label}</div>
-              </motion.div>
-            ))}
-          </motion.div>
-        </div>
-      </section>
-
-      {/* ── Four Pillars ── */}
-      <section className="px-4 sm:px-6 lg:px-8 pb-20">
-        <div className="max-w-7xl mx-auto">
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-80px" }}
+          <motion.h1
             variants={fadeInUp}
-            className="mb-8"
+            className="text-3xl sm:text-4xl lg:text-5xl font-bold text-zinc-100 mb-4 leading-tight"
           >
-            <div className="text-[10px] font-mono text-zinc-600 tracking-widest uppercase mb-2">
-              Core Methodology Pillars
-            </div>
-            <h2 className="text-2xl font-bold text-zinc-100">
-              Quality Engineering Framework
-            </h2>
-          </motion.div>
+            Testing Methodology
+            <span className="block text-emerald-400">& Frameworks</span>
+          </motion.h1>
 
-          {/* Pillar selector tabs */}
-          <div className="flex flex-wrap gap-2 mb-8">
-            {pillars.map((p) => {
-              const Icon = p.icon;
-              const isActive = activePillar === p.id;
-              const c = colorMap[p.color];
+          <motion.p
+            variants={fadeInUp}
+            className="text-zinc-400 text-base leading-relaxed max-w-2xl"
+          >
+            A structured breakdown of the testing philosophies, mathematical models, and practical
+            frameworks applied by {CANDIDATE_NAME} across the full software development lifecycle —
+            from shift-left quality gates to E2E automation and performance validation.
+          </motion.p>
+        </motion.div>
+
+        {/* ── NAVIGATION TABS ─────────────────────────────────────────────── */}
+        <motion.div
+          initial="hidden"
+          animate="visible"
+          variants={fadeInUp}
+          className="mb-10"
+        >
+          <div className="bg-zinc-900/60 border border-zinc-800 rounded-xl p-1 flex gap-1 w-fit">
+            {TABS.map((tab) => {
+              const Icon = tab.icon;
+              const isActive = activeTab === tab.id;
               return (
                 <button
-                  key={p.id}
-                  onClick={() => setActivePillar(p.id)}
-                  className={`flex items-center gap-2 px-4 py-2 rounded-lg border text-sm font-mono transition-all duration-200 ${
+                  key={tab.id}
+                  onClick={() => setActiveTab(tab.id as typeof activeTab)}
+                  className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${
                     isActive
-                      ? `${c.border} ${c.text} ${c.bg}`
-                      : "border-zinc-800 text-zinc-500 hover:border-zinc-700 hover:text-zinc-300"
+                      ? "bg-emerald-500/20 border border-emerald-500/30 text-emerald-400"
+                      : "text-zinc-500 hover:text-zinc-300 border border-transparent"
                   }`}
                 >
-                  <Icon className="w-3.5 h-3.5" />
-                  {p.title}
+                  <Icon className="w-4 h-4" />
+                  <span className="hidden sm:inline">{tab.label}</span>
                 </button>
               );
             })}
           </div>
+        </motion.div>
 
-          {/* Active pillar detail */}
+        {/* ── TAB: TESTING PILLARS ─────────────────────────────────────────── */}
+        {activeTab === "pillars" && (
           <motion.div
-            key={activePillar}
+            key="pillars"
             initial="hidden"
             animate="visible"
-            variants={fadeIn}
-            className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-16"
-          >
-            {/* Main card */}
-            <div
-              className={`lg:col-span-2 p-6 rounded-2xl border ${
-                colorMap[active.color].border
-              } bg-zinc-900/60 backdrop-blur-sm`}
-            >
-              <div className="flex items-start gap-4 mb-6">
-                <div
-                  className={`w-12 h-12 rounded-xl flex items-center justify-center ${
-                    colorMap[active.color].bg
-                  } border ${colorMap[active.color].border} flex-shrink-0`}
-                >
-                  <ActiveIcon className={`w-6 h-6 ${colorMap[active.color].text}`} />
-                </div>
-                <div>
-                  <h3 className="text-xl font-bold text-zinc-100 mb-1">{active.title}</h3>
-                  <p className={`text-sm font-mono ${colorMap[active.color].text}`}>
-                    {active.tagline}
-                  </p>
-                </div>
-              </div>
-
-              <p className="text-zinc-400 text-sm leading-relaxed mb-6">{active.description}</p>
-
-              <div className="space-y-2">
-                <div className="text-[10px] font-mono text-zinc-600 tracking-widest uppercase mb-3">
-                  Key Practices
-                </div>
-                {active.practices.map((practice, i) => (
-                  <div key={i} className="flex items-start gap-3">
-                    <div
-                      className={`w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5 ${
-                        colorMap[active.color].bg
-                      }`}
-                    >
-                      <Check className={`w-3 h-3 ${colorMap[active.color].text}`} />
-                    </div>
-                    <span className="text-sm text-zinc-300">{practice}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Metrics sidebar */}
-            <div className="space-y-4">
-              <div className="text-[10px] font-mono text-zinc-600 tracking-widest uppercase mb-2">
-                Metrics & Outcomes
-              </div>
-              {active.metrics.map((metric, i) => (
-                <motion.div
-                  key={i}
-                  variants={fadeInUp}
-                  className="p-4 rounded-xl border border-zinc-800/60 bg-zinc-900/40"
-                >
-                  <div className="text-xs text-zinc-500 font-mono mb-1">{metric.label}</div>
-                  <div
-                    className={`text-2xl font-bold font-mono mb-1 ${
-                      colorMap[active.color].text
-                    }`}
-                  >
-                    {metric.value}
-                  </div>
-                  <div
-                    className={`text-xs font-mono px-2 py-0.5 rounded-full inline-block ${
-                      colorMap[active.color].bg
-                    } ${colorMap[active.color].text}`}
-                  >
-                    {metric.delta}
-                  </div>
-                </motion.div>
-              ))}
-            </div>
-          </motion.div>
-
-          {/* All pillars grid (overview) */}
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-60px" }}
             variants={staggerContainer}
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-20"
+            className="grid grid-cols-1 lg:grid-cols-2 gap-6 pb-20"
           >
-            {pillars.map((p) => {
-              const Icon = p.icon;
-              const c = colorMap[p.color];
-              const isActive = activePillar === p.id;
+            {pillars.map((pillar) => {
+              const Icon = pillar.icon;
               return (
-                <motion.button
-                  key={p.id}
-                  variants={scaleIn}
-                  onClick={() => setActivePillar(p.id)}
-                  className={`text-left p-5 rounded-xl border transition-all duration-200 ${
-                    isActive
-                      ? `${c.border} ${c.bg}`
-                      : "border-zinc-800/60 bg-zinc-900/40 hover:border-zinc-700"
-                  }`}
+                <motion.div
+                  key={pillar.id}
+                  variants={fadeInUp}
+                  className={`relative bg-zinc-900/50 backdrop-blur-sm border border-zinc-800/60 rounded-2xl p-6 sm:p-8 border-l-4 ${pillar.borderColor} hover:border-zinc-700/60 transition-all duration-300 group`}
                 >
-                  <div
-                    className={`w-10 h-10 rounded-lg flex items-center justify-center mb-3 ${
-                      c.bg
-                    } border ${c.border}`}
-                  >
-                    <Icon className={`w-5 h-5 ${c.text}`} />
+                  {/* Icon + Title */}
+                  <div className="flex items-start gap-4 mb-4">
+                    <div className={`w-12 h-12 rounded-xl ${pillar.iconBg} border border-zinc-700/50 flex items-center justify-center flex-shrink-0`}>
+                      <Icon className={`w-6 h-6 ${pillar.iconColor}`} />
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <h3 className="text-xl font-bold text-zinc-100 leading-tight">{pillar.title}</h3>
+                      <p className={`text-sm ${pillar.tagColor} italic mt-1`}>{pillar.tagline}</p>
+                    </div>
                   </div>
-                  <div className="text-sm font-semibold text-zinc-200 mb-1">{p.title}</div>
-                  <div className={`text-xs font-mono ${c.text}`}>{p.tagline}</div>
-                </motion.button>
+
+                  {/* Description */}
+                  <p className="text-sm text-zinc-300 leading-relaxed mb-5">
+                    {pillar.description}
+                  </p>
+
+                  {/* Metrics Row */}
+                  <div className="grid grid-cols-3 gap-2 mb-5">
+                    {pillar.metrics.map((metric, mi) => (
+                      <div
+                        key={mi}
+                        className="bg-zinc-900/60 rounded-lg p-3 text-center border border-zinc-800/40"
+                      >
+                        <div className={`text-sm font-bold ${pillar.metricValue} leading-tight`}>
+                          {metric.value}
+                        </div>
+                        <div className="text-[10px] text-zinc-500 font-mono mt-0.5 leading-tight">
+                          {metric.label}
+                        </div>
+                        <div className={`text-[10px] ${pillar.tagColor} mt-0.5 leading-tight`}>
+                          {metric.delta}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* Practices */}
+                  <div className="space-y-2">
+                    {pillar.practices.map((practice, pi) => (
+                      <div key={pi} className="flex items-start gap-2">
+                        <ChevronRight className={`w-4 h-4 ${pillar.chevronColor} flex-shrink-0 mt-0.5`} />
+                        <span className="text-sm text-zinc-300 leading-relaxed">{practice}</span>
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* Subtle glow on hover */}
+                  <div
+                    className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
+                    style={{
+                      background: `radial-gradient(ellipse at top left, ${pillar.accent}08 0%, transparent 60%)`,
+                    }}
+                  />
+                </motion.div>
               );
             })}
           </motion.div>
-        </div>
-      </section>
+        )}
 
-      {/* ── Mutation Score Formula ── */}
-      <section className="px-4 sm:px-6 lg:px-8 pb-20">
-        <div className="max-w-7xl mx-auto">
+        {/* ── TAB: FORMULAS & MATH ─────────────────────────────────────────── */}
+        {activeTab === "formulas" && (
           <motion.div
+            key="formulas"
             initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-80px" }}
+            animate="visible"
             variants={staggerContainer}
-            className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center"
+            className="space-y-8 pb-20"
           >
-            {/* Formula card */}
+            {/* Mutation Score */}
             <motion.div
-              variants={slideInLeft}
-              className="p-8 rounded-2xl border border-amber-500/30 bg-zinc-900/60 backdrop-blur-sm"
+              variants={fadeInUp}
+              className="bg-zinc-900/50 backdrop-blur-sm border border-zinc-800/60 rounded-2xl p-6 sm:p-8 border-l-4 border-amber-500"
             >
-              <div className="text-[10px] font-mono text-zinc-600 tracking-widest uppercase mb-4">
-                Mutation Testing Formula
+              <div className="flex items-start gap-4 mb-6">
+                <div className="w-12 h-12 rounded-xl bg-amber-500/20 border border-zinc-700/50 flex items-center justify-center flex-shrink-0">
+                  <GitBranch className="w-6 h-6 text-amber-400" />
+                </div>
+                <div>
+                  <h3 className="text-xl font-bold text-zinc-100">Mutation Testing</h3>
+                  <p className="text-sm text-amber-400 italic mt-1">Test Suite Adequacy Scoring</p>
+                </div>
               </div>
-              <h3 className="text-xl font-bold text-zinc-100 mb-2">Mutation Score</h3>
-              <p className="text-sm text-zinc-400 mb-6">
-                Mutation Testing evaluates the quality of a test suite by injecting deliberate
-                faults (mutants) into the source code and measuring how many are detected (killed).
-                A high Mutation Score indicates the suite is sensitive to real defects — not merely
-                achieving line coverage.
+
+              <p className="text-sm text-zinc-300 leading-relaxed mb-6">
+                Mutation Testing evaluates the quality of a test suite by injecting deliberate faults (mutants)
+                into the source code and measuring how many are detected (killed). A high Mutation Score indicates
+                that the suite is sensitive to real defects, not merely achieving line coverage.
               </p>
 
-              {/* Formula display */}
-              <div className="p-6 rounded-xl bg-zinc-950/80 border border-amber-500/20 mb-6 text-center">
-                <div className="font-mono text-3xl font-bold text-amber-400 mb-2">
-                  MS = (K ÷ D) × 100
+              {/* Formula Display */}
+              <div className="bg-zinc-950/80 border border-zinc-800 rounded-xl p-6 mb-6 text-center">
+                <div className="font-mono text-2xl sm:text-3xl font-bold text-amber-400 mb-2">
+                  {MUTATION_FORMULA.formula}
                 </div>
                 <div className="text-xs text-zinc-500 font-mono">Mutation Score Formula</div>
               </div>
 
-              {/* Breakdown */}
-              <div className="space-y-3">
-                {mutationFormulaBreakdown.map((item) => (
-                  <div key={item.symbol} className="flex items-center gap-4">
-                    <div className="w-10 h-10 rounded-lg bg-amber-500/10 border border-amber-500/30 flex items-center justify-center flex-shrink-0">
-                      <span className="font-mono text-sm font-bold text-amber-400">{item.symbol}</span>
-                    </div>
-                    <div>
-                      <div className="text-sm text-zinc-300">{item.meaning}</div>
-                    </div>
+              {/* Symbol Breakdown */}
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
+                {MUTATION_FORMULA.breakdown.map((item) => (
+                  <div key={item.symbol} className="bg-zinc-900/60 rounded-lg p-4 border border-zinc-800/40 text-center">
+                    <div className={`text-xl font-bold font-mono ${item.color} mb-1`}>{item.symbol}</div>
+                    <div className="text-xs text-zinc-400">{item.meaning}</div>
+                  </div>
+                ))}
+              </div>
+
+              {/* Example */}
+              <div className="bg-emerald-500/5 border border-emerald-500/20 rounded-xl p-4">
+                <div className="text-xs font-mono text-emerald-400 mb-2 uppercase tracking-wider">Live Example</div>
+                <div className="font-mono text-sm text-zinc-300">
+                  MS = ({MUTATION_FORMULA.example.K} ÷ {MUTATION_FORMULA.example.D}) × 100 ={" "}
+                  <span className="text-emerald-400 font-bold">{MUTATION_FORMULA.example.MS}%</span>
+                </div>
+                <div className="text-xs text-zinc-500 mt-1">MS ≥ 75% required before release sign-off</div>
+              </div>
+
+              {/* Practices */}
+              <div className="mt-6 space-y-2">
+                {[
+                  "Mutant operators: arithmetic (+ → -), logical (&& → ||), boundary (> → >=)",
+                  "Equivalent mutant filtering to avoid false negatives in score calculation",
+                  "Regression suite adequacy: MS ≥ 75% required before release sign-off",
+                  "Applied to critical flows: authentication, payment, and data integrity paths",
+                ].map((p, i) => (
+                  <div key={i} className="flex items-start gap-2">
+                    <ChevronRight className="w-4 h-4 text-amber-400 flex-shrink-0 mt-0.5" />
+                    <span className="text-sm text-zinc-300 leading-relaxed">{p}</span>
                   </div>
                 ))}
               </div>
             </motion.div>
 
-            {/* Testing layers */}
-            <motion.div variants={slideInRight} className="space-y-4">
-              <div className="text-[10px] font-mono text-zinc-600 tracking-widest uppercase mb-4">
-                Testing Layer Architecture
-              </div>
-              {testingLayers.map((layer, i) => {
-                const lc = layerColorMap[layer.color];
-                return (
-                  <motion.div
-                    key={layer.layer}
-                    variants={fadeInUp}
-                    className={`p-4 rounded-xl border ${lc.border} ${lc.bg}`}
-                  >
-                    <div className="flex items-center gap-3 mb-3">
-                      <div
-                        className={`w-8 h-8 rounded-lg flex items-center justify-center ${lc.badge} font-mono text-xs font-bold`}
-                      >
-                        {layer.layer}
-                      </div>
-                      <div>
-                        <div className={`text-sm font-semibold ${lc.text}`}>{layer.name}</div>
-                        <div className="text-xs text-zinc-500 font-mono">{layer.coverage}</div>
-                      </div>
-                    </div>
-                    <div className="flex flex-wrap gap-2">
-                      {layer.tools.map((tool) => (
-                        <span
-                          key={tool}
-                          className={`text-xs px-2 py-0.5 rounded-full font-mono ${lc.badge}`}
-                        >
-                          {tool}
-                        </span>
-                      ))}
-                    </div>
-                  </motion.div>
-                );
-              })}
-            </motion.div>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* ── Skills Tag Cloud ── */}
-      <section className="px-4 sm:px-6 lg:px-8 pb-20">
-        <div className="max-w-7xl mx-auto">
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-80px" }}
-            variants={fadeInUp}
-            className="text-center mb-10"
-          >
-            <div className="text-[10px] font-mono text-zinc-600 tracking-widest uppercase mb-2">
-              Tools & Technologies
-            </div>
-            <h2 className="text-2xl font-bold text-zinc-100">
-              Core Skills &{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-cyan-400">
-                Tool Stack
-              </span>
-            </h2>
-            <p className="text-zinc-500 text-sm mt-2">
-              The complete toolkit applied across testing engagements at DaticsAI
-            </p>
-          </motion.div>
-
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-60px" }}
-            variants={staggerContainer}
-            className="flex flex-wrap justify-center gap-3"
-          >
-            {skillTags.map((tag) => {
-              const c = colorMap[tag.color];
-              const isHovered = hoveredTag === tag.name;
-              return (
-                <motion.button
-                  key={tag.name}
-                  variants={scaleIn}
-                  onMouseEnter={() => setHoveredTag(tag.name)}
-                  onMouseLeave={() => setHoveredTag(null)}
-                  className={`relative px-4 py-2 rounded-xl border font-mono transition-all duration-200 ${
-                    tag.size === "lg"
-                      ? "text-sm"
-                      : tag.size === "md"
-                      ? "text-xs"
-                      : "text-[11px]"
-                  } ${
-                    isHovered
-                      ? `${c.border} ${c.text} ${c.bg} shadow-lg ${c.glow}`
-                      : "border-zinc-800 text-zinc-400 hover:border-zinc-700"
-                  }`}
-                >
-                  {tag.name}
-                  {isHovered && (
-                    <motion.div
-                      initial={{ opacity: 0, y: 4 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      className={`absolute -bottom-7 left-1/2 -translate-x-1/2 text-[10px] font-mono px-2 py-0.5 rounded-full whitespace-nowrap ${
-                        c.bg
-                      } ${c.text} border ${c.border}`}
-                    >
-                      {tag.category}
-                    </motion.div>
-                  )}
-                </motion.button>
-              );
-            })}
-          </motion.div>
-
-          {/* Category legend */}
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={fadeInUp}
-            className="mt-12 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3"
-          >
-            {[
-              { cat: "Automation", color: "emerald" },
-              { cat: "API Testing", color: "cyan" },
-              { cat: "Performance", color: "amber" },
-              { cat: "Issue Tracking", color: "violet" },
-              { cat: "Database", color: "blue" },
-              { cat: "Methodology", color: "teal" },
-            ].map((item) => {
-              const c = colorMap[item.color];
-              return (
-                <div
-                  key={item.cat}
-                  className={`flex items-center gap-2 px-3 py-2 rounded-lg border ${c.border} ${c.bg}`}
-                >
-                  <div className={`w-2 h-2 rounded-full ${c.text.replace("text", "bg")}`} />
-                  <span className={`text-xs font-mono ${c.text}`}>{item.cat}</span>
-                </div>
-              );
-            })}
-          </motion.div>
-        </div>
-      </section>
-
-      {/* ── Testing Philosophy ── */}
-      <section className="px-4 sm:px-6 lg:px-8 pb-24">
-        <div className="max-w-7xl mx-auto">
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-80px" }}
-            variants={staggerContainer}
-            className="p-8 rounded-2xl border border-zinc-800/60 bg-zinc-900/40 backdrop-blur-sm"
-          >
-            <motion.div variants={fadeInUp} className="text-center mb-8">
-              <div className="text-[10px] font-mono text-zinc-600 tracking-widest uppercase mb-2">
-                Testing Philosophy
-              </div>
-              <h2 className="text-2xl font-bold text-zinc-100">
-                Quality as a{" "}
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-cyan-400">
-                  Shared Responsibility
-                </span>
-              </h2>
-            </motion.div>
-
-            <motion.div
-              variants={staggerContainer}
-              className="grid grid-cols-1 md:grid-cols-3 gap-6"
-            >
-              {[
-                {
-                  icon: Target,
-                  title: "Hands-On Approach",
-                  desc: "Taking a hands-on approach to testing — spotting issues early, collaborating with developers, and helping deliver smooth, reliable releases across every sprint.",
-                  color: "emerald",
-                },
-                {
-                  icon: Shield,
-                  title: "Full SDLC Coverage",
-                  desc: "Experienced across the full Software Development Lifecycle — from requirements review and test case authoring through execution, bug reporting, and post-fix validation.",
-                  color: "cyan",
-                },
-                {
-                  icon: TrendingUp,
-                  title: "Continuous Improvement",
-                  desc: "Continuously improving test coverage and automation maturity — implementing Playwright E2E suites, structured regression cycles, and clear bug reporting workflows.",
-                  color: "amber",
-                },
-              ].map((item) => {
-                const Icon = item.icon;
-                const c = colorMap[item.color];
-                return (
-                  <motion.div
-                    key={item.title}
-                    variants={fadeInUp}
-                    className={`p-5 rounded-xl border ${c.border} ${c.bg}`}
-                  >
-                    <div
-                      className={`w-10 h-10 rounded-lg flex items-center justify-center mb-3 ${c.bg} border ${c.border}`}
-                    >
-                      <Icon className={`w-5 h-5 ${c.text}`} />
-                    </div>
-                    <h4 className="text-sm font-semibold text-zinc-200 mb-2">{item.title}</h4>
-                    <p className="text-xs text-zinc-400 leading-relaxed">{item.desc}</p>
-                  </motion.div>
-                );
-              })}
-            </motion.div>
-
-            {/* CV quote */}
+            {/* Flakiness Regression Index */}
             <motion.div
               variants={fadeInUp}
-              className="mt-8 p-5 rounded-xl border border-emerald-500/20 bg-emerald-500/5 text-center"
+              className="bg-zinc-900/50 backdrop-blur-sm border border-zinc-800/60 rounded-2xl p-6 sm:p-8 border-l-4 border-cyan-500"
             >
-              <p className="text-sm text-zinc-300 italic leading-relaxed max-w-3xl mx-auto">
-                &ldquo;SQA Engineer skilled in modern testing techniques with a clear understanding of the
-                software development lifecycle. Experienced in functional, regression, usability,
-                compatibility, and exploratory testing — taking a hands-on approach to spot issues
-                early and help deliver smooth, reliable releases.&rdquo;
+              <div className="flex items-start gap-4 mb-6">
+                <div className="w-12 h-12 rounded-xl bg-cyan-500/20 border border-zinc-700/50 flex items-center justify-center flex-shrink-0">
+                  <Activity className="w-6 h-6 text-cyan-400" />
+                </div>
+                <div>
+                  <h3 className="text-xl font-bold text-zinc-100">Flakiness Regression Index</h3>
+                  <p className="text-sm text-cyan-400 italic mt-1">Regression Stability Model</p>
+                </div>
+              </div>
+
+              <p className="text-sm text-zinc-300 leading-relaxed mb-6">
+                The Flakiness Regression Index (FRI) quantifies test-suite instability using a rolling variance
+                model over N consecutive runs. A test is classified as flaky when its pass-rate variance exceeds
+                threshold σ². The FRI aggregates per-test variance into a suite-level score, enabling trend
+                detection and regression alerting before flakiness degrades release confidence.
               </p>
-              <div className="mt-3 text-xs font-mono text-emerald-400">
-                — {CANDIDATE_NAME}, {CANDIDATE_TITLE} · {CANDIDATE_COMPANY}
+
+              {/* Formula Display */}
+              <div className="bg-zinc-950/80 border border-zinc-800 rounded-xl p-6 mb-6 text-center">
+                <div className="font-mono text-2xl sm:text-3xl font-bold text-cyan-400 mb-2">
+                  {FRI_FORMULA.formula}
+                </div>
+                <div className="text-xs text-zinc-500 font-mono">Flakiness Regression Index Formula</div>
+              </div>
+
+              {/* Symbol Breakdown */}
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
+                {FRI_FORMULA.breakdown.map((item) => (
+                  <div key={item.symbol} className="bg-zinc-900/60 rounded-lg p-4 border border-zinc-800/40 text-center">
+                    <div className={`text-xl font-bold font-mono ${item.color} mb-1`}>{item.symbol}</div>
+                    <div className="text-xs text-zinc-400">{item.meaning}</div>
+                  </div>
+                ))}
+              </div>
+
+              {/* Example */}
+              <div className="bg-cyan-500/5 border border-cyan-500/20 rounded-xl p-4">
+                <div className="text-xs font-mono text-cyan-400 mb-2 uppercase tracking-wider">Live Example</div>
+                <div className="font-mono text-sm text-zinc-300">
+                  FRI = 0.024 × {FRI_FORMULA.example.sigma2} ={" "}
+                  <span className="text-cyan-400 font-bold">{FRI_FORMULA.example.FRI}</span>
+                </div>
+                <div className="text-xs text-zinc-500 mt-1">FRI &gt; 0.05 triggers flakiness alert and quarantine</div>
+              </div>
+
+              {/* Practices */}
+              <div className="mt-6 space-y-2">
+                {[
+                  "Rolling variance model over N consecutive test runs",
+                  "Per-test flakiness classification when pass-rate variance exceeds σ²",
+                  "Suite-level FRI aggregation for trend detection and alerting",
+                  "Flaky tests quarantined and re-evaluated before release sign-off",
+                ].map((p, i) => (
+                  <div key={i} className="flex items-start gap-2">
+                    <ChevronRight className="w-4 h-4 text-cyan-400 flex-shrink-0 mt-0.5" />
+                    <span className="text-sm text-zinc-300 leading-relaxed">{p}</span>
+                  </div>
+                ))}
+              </div>
+            </motion.div>
+
+            {/* API Contract Invariant */}
+            <motion.div
+              variants={fadeInUp}
+              className="bg-zinc-900/50 backdrop-blur-sm border border-zinc-800/60 rounded-2xl p-6 sm:p-8 border-l-4 border-emerald-500"
+            >
+              <div className="flex items-start gap-4 mb-6">
+                <div className="w-12 h-12 rounded-xl bg-emerald-500/20 border border-zinc-700/50 flex items-center justify-center flex-shrink-0">
+                  <Shield className="w-6 h-6 text-emerald-400" />
+                </div>
+                <div>
+                  <h3 className="text-xl font-bold text-zinc-100">API Contract Invariant</h3>
+                  <p className="text-sm text-emerald-400 italic mt-1">Postman-Driven Contract Verification</p>
+                </div>
+              </div>
+
+              <p className="text-sm text-zinc-300 leading-relaxed mb-6">
+                API Contract Testing ensures that every endpoint behaves exactly as specified — validating
+                request/response schemas, data integrity, error handling, and edge cases. Using Postman
+                collections, Rao systematically verifies API contracts across environments.
+              </p>
+
+              {/* Formula Display */}
+              <div className="bg-zinc-950/80 border border-zinc-800 rounded-xl p-6 mb-6 text-center">
+                <div className="font-mono text-base sm:text-lg font-bold text-emerald-400 mb-2 break-all">
+                  ∀ endpoint ∈ API : schema(response) ∧ status(200|4xx|5xx) = expected
+                </div>
+                <div className="text-xs text-zinc-500 font-mono">API Contract Invariant</div>
+              </div>
+
+              {/* Practices */}
+              <div className="space-y-2">
+                {[
+                  "Postman collections for request/response validation and data integrity",
+                  "Environment-chained API flows: auth → upload → payment → verify",
+                  "Exploratory sessions targeting edge cases in KYC, Stripe, and RBAC flows",
+                  "Error handling validation: malformed payloads, boundary inputs, timeout scenarios",
+                ].map((p, i) => (
+                  <div key={i} className="flex items-start gap-2">
+                    <ChevronRight className="w-4 h-4 text-emerald-400 flex-shrink-0 mt-0.5" />
+                    <span className="text-sm text-zinc-300 leading-relaxed">{p}</span>
+                  </div>
+                ))}
               </div>
             </motion.div>
           </motion.div>
-        </div>
-      </section>
+        )}
+
+        {/* ── TAB: SKILLS & TOOLS ──────────────────────────────────────────── */}
+        {activeTab === "skills" && (
+          <motion.div
+            key="skills"
+            initial="hidden"
+            animate="visible"
+            variants={staggerContainer}
+            className="pb-20"
+          >
+            {/* Intro */}
+            <motion.div variants={fadeInUp} className="mb-8">
+              <div className="bg-zinc-900/50 border border-zinc-800/60 rounded-2xl p-6 border-l-4 border-emerald-500">
+                <div className="flex items-start gap-4">
+                  <div className="w-12 h-12 rounded-xl bg-emerald-500/20 border border-zinc-700/50 flex items-center justify-center flex-shrink-0">
+                    <Target className="w-6 h-6 text-emerald-400" />
+                  </div>
+                  <div>
+                    <h3 className="text-xl font-bold text-zinc-100">Skills & Tools Proficiency</h3>
+                    <p className="text-sm text-emerald-400 italic mt-1">Rao Muhammad Ali — SQA Engineer at DaticsAI</p>
+                    <p className="text-sm text-zinc-300 leading-relaxed mt-3">
+                      A comprehensive view of the tools, frameworks, and methodologies applied across
+                      functional, regression, API, performance, and automation testing.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+
+            {/* Skills Grid */}
+            <motion.div
+              variants={staggerContainer}
+              className="grid grid-cols-1 sm:grid-cols-2 gap-4"
+            >
+              {SKILLS_DATA.map((skill) => (
+                <motion.div
+                  key={skill.name}
+                  variants={fadeInUp}
+                  className="bg-zinc-900/50 border border-zinc-800/60 rounded-xl p-5 hover:border-zinc-700/60 transition-all duration-200"
+                >
+                  <div className="flex items-center justify-between mb-3">
+                    <div>
+                      <div className="text-sm font-semibold text-zinc-100">{skill.name}</div>
+                      <div className="text-xs text-zinc-500 font-mono mt-0.5">{skill.category}</div>
+                    </div>
+                    <div className={`text-sm font-bold font-mono ${textColorMap[skill.color] ?? "text-zinc-400"}`}>
+                      {skill.level}%
+                    </div>
+                  </div>
+                  {/* Progress Bar */}
+                  <div className="h-1.5 bg-zinc-800 rounded-full overflow-hidden">
+                    <motion.div
+                      initial={{ width: 0 }}
+                      whileInView={{ width: `${skill.level}%` }}
+                      viewport={{ once: true }}
+                      transition={{ duration: 0.8, ease: "easeOut", delay: 0.1 }}
+                      className={`h-full rounded-full ${colorMap[skill.color] ?? "bg-zinc-500"}`}
+                    />
+                  </div>
+                </motion.div>
+              ))}
+            </motion.div>
+
+            {/* Tool Tags */}
+            <motion.div variants={fadeInUp} className="mt-10">
+              <div className="bg-zinc-900/50 border border-zinc-800/60 rounded-2xl p-6 border-l-4 border-cyan-500">
+                <h3 className="text-lg font-bold text-zinc-100 mb-1">Core Toolchain</h3>
+                <p className="text-sm text-cyan-400 italic mb-5">Tools used in production testing workflows</p>
+                <div className="flex flex-wrap gap-2">
+                  {[
+                    "Playwright", "Postman", "JMeter", "ClickUp", "Jira", "Git",
+                    "JavaScript", "HTML", "CSS", "MySQL", "MongoDB", "Agile/Scrum",
+                    "SDLC", "Manual Testing", "API Testing", "Regression Testing",
+                    "Exploratory Testing", "Usability Testing", "Compatibility Testing",
+                  ].map((tool) => (
+                    <span
+                      key={tool}
+                      className="px-3 py-1.5 bg-zinc-900/80 border border-zinc-700/60 rounded-lg text-xs font-mono text-zinc-300 hover:border-emerald-500/40 hover:text-emerald-400 transition-all duration-200"
+                    >
+                      {tool}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+
+      </div>
     </div>
   );
 }

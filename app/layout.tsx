@@ -62,6 +62,11 @@ export default function RootLayout({
         className="bg-[#09090b] text-zinc-100 antialiased min-h-screen overflow-x-hidden"
         style={{ fontFamily: "var(--font-inter), sans-serif" }}
       >
+        {/* Skip to content link for accessibility */}
+        <a href="#main-content" className="skip-link">
+          Skip to content
+        </a>
+
         {/* Grid matrix overlay */}
         <div
           className="fixed inset-0 pointer-events-none z-0"
@@ -79,11 +84,13 @@ export default function RootLayout({
           <div className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-cyan-500/5 rounded-full blur-3xl" />
           <div className="absolute top-1/2 left-0 w-64 h-64 bg-amber-500/3 rounded-full blur-3xl" />
         </div>
+        {/* Scanline overlay */}
+        <div className="scanline" aria-hidden="true" />
 
         <LocaleProvider>
           <div className="relative z-10 flex flex-col min-h-screen">
             <Navbar />
-            <main className="flex-1">{children}</main>
+            <main id="main-content" className="flex-1 pt-16">{children}</main>
             <Footer />
           </div>
           <LanguageToggle />
